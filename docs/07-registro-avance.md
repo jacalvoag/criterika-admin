@@ -19,8 +19,8 @@ Estados según [04-aceptacion.md](04-aceptacion.md). Ningún estado implica el s
 | V11 | Editor de término | P04 | IMPLEMENTADA | feat/admin-diccionario | features/terms/terms.test.tsx | D01, D05 |
 | V12 | Carta de unidad | P07 | IMPLEMENTADA | feat/admin-cartas | features/cards/cards.test.tsx | D01, D05, D07 |
 | V13 | Evoluciones de carta | P07 | IMPLEMENTADA | feat/admin-cartas | features/cards/cards.test.tsx | D01, D05, D07 |
-| V14 | Listado de jugadores | P08 | PENDIENTE | | | |
-| V15 | Expediente del jugador | P08 | PENDIENTE | | | |
+| V14 | Listado de jugadores | P08 | IMPLEMENTADA | feat/admin-jugadores | features/players/players.test.tsx | D01, D05 |
+| V15 | Expediente del jugador | P08 | IMPLEMENTADA | feat/admin-jugadores | features/players/players.test.tsx | D01, D05 |
 | V16 | Sanciones de un jugador | P09 | PENDIENTE | | | |
 | V17 | Casos de revisión | P09 | PENDIENTE | | | |
 | V18 | Bandeja de privacidad | P10 | PENDIENTE | | | |

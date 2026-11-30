@@ -56,3 +56,11 @@ Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-acept
 | `POST /admin/cards/{cardId}/evolutions/{stage}/enable` | V13 | IMPLEMENTADA | `features/cards/cards.test.tsx` |
 | `POST /admin/media` | V12, V13 (componente de medios) | IMPLEMENTADA | `features/cards/cards.test.tsx` |
 | `DELETE /admin/media/{mediaId}` | V12, V13 (componente de medios) | IMPLEMENTADA | `features/cards/cards.test.tsx` |
+| `GET /admin/players` | V14 | IMPLEMENTADA | `features/players/players.test.tsx` |
+| `GET /admin/players/{playerId}` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
+| `POST /admin/players/{playerId}/personal-data-accesses` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
+| `GET /admin/players/{playerId}/gem-movements` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
+| `POST /admin/players/{playerId}/gem-adjustments` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
+| `POST /admin/players/{playerId}/xp-adjustments` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
+| `POST /admin/players/{playerId}/life-adjustments` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
+| `POST /admin/players/{playerId}/progress-corrections` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
