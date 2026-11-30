@@ -192,7 +192,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/documentos-legales',
     permission: 'ADMIN_MANAGE',
     delivery: 'P11',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: { group: 'privacidad', label: 'Documentos legales' },
   },
   {
@@ -201,7 +201,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/documentos-legales/:documentVersionId',
     permission: 'ADMIN_MANAGE',
     delivery: 'P11',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {
@@ -210,7 +210,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/auditoria',
     permission: 'ADMIN_AUDIT_READ',
     delivery: 'P11',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: { group: 'sistema', label: 'Auditoría' },
   },
   {
@@ -219,7 +219,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/mantenimiento',
     permission: 'ADMIN_AUDIT_READ',
     delivery: 'P11',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: { group: 'sistema', label: 'Mantenimiento' },
   },
 ];

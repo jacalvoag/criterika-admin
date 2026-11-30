@@ -25,10 +25,10 @@ Estados según [04-aceptacion.md](04-aceptacion.md). Ningún estado implica el s
 | V17 | Casos de revisión | P09 | IMPLEMENTADA | feat/admin-moderacion | features/moderation/moderation.test.tsx | D01, D05 |
 | V18 | Bandeja de privacidad | P10 | IMPLEMENTADA | feat/admin-privacidad | features/privacy/privacy.test.tsx | D01, D05 |
 | V19 | Expediente de privacidad | P10 | IMPLEMENTADA | feat/admin-privacidad | features/privacy/privacy.test.tsx | D01, D05 |
-| V20 | Documentos legales | P11 | PENDIENTE | | | |
-| V21 | Editor/publicación legal | P11 | PENDIENTE | | | |
-| V22 | Auditoría | P11 | PENDIENTE | | | |
-| V23 | Mantenimiento | P11 | PENDIENTE | | | |
+| V20 | Documentos legales | P11 | IMPLEMENTADA | feat/admin-legal-auditoria | features/legal/legal.test.tsx | D01, D05 |
+| V21 | Editor/publicación legal | P11 | IMPLEMENTADA | feat/admin-legal-auditoria | features/legal/legal.test.tsx | D01, D05 |
+| V22 | Auditoría | P11 | IMPLEMENTADA | feat/admin-legal-auditoria | features/legal/legal.test.tsx | D01, D05 |
+| V23 | Mantenimiento | P11 | IMPLEMENTADA | feat/admin-legal-auditoria | features/legal/legal.test.tsx | D01, D05 |
 
 ## Componentes transversales
 

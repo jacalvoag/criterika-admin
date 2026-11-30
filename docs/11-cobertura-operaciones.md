@@ -80,3 +80,11 @@ Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-acept
 | `POST /admin/privacy/requests/{requestId}/executions` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
 | `GET /admin/privacy/executions/{privacyExecutionId}` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
 | `GET /admin/privacy/requests/{requestId}/export` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
+| `GET /admin/legal/documents` | V20 | IMPLEMENTADA | `features/legal/legal.test.tsx` |
+| `POST /admin/legal/documents` | V21 | IMPLEMENTADA | `features/legal/legal.test.tsx` |
+| `GET /admin/legal/documents/{documentVersionId}` | V21 | IMPLEMENTADA | `features/legal/legal.test.tsx` |
+| `PUT /admin/legal/documents/{documentVersionId}` | V21 | IMPLEMENTADA | `features/legal/legal.test.tsx` |
+| `POST /admin/legal/documents/{documentVersionId}/publish` | V21 | IMPLEMENTADA | `features/legal/legal.test.tsx` |
+| `GET /admin/audit-events` | V22 | IMPLEMENTADA | `features/legal/legal.test.tsx` |
+| `GET /admin/audit-events/{auditEventId}` | V22 | IMPLEMENTADA | `features/legal/legal.test.tsx` |
+| `GET /admin/maintenance/status` | V23 | IMPLEMENTADA | `features/legal/legal.test.tsx` |

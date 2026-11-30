@@ -146,6 +146,38 @@ export function buildRoutes(protectedExtras: RouteObject[] = []): RouteObject[] 
                   .PrivacyRequestPage,
               }),
             },
+            {
+              path: 'documentos-legales',
+              lazy: async () => ({
+                Component: (await import('@/features/legal/LegalDocumentsPage')).LegalDocumentsPage,
+              }),
+            },
+            {
+              path: 'documentos-legales/nuevo',
+              lazy: async () => ({
+                Component: (await import('@/features/legal/LegalDocumentEditorPage'))
+                  .NewLegalDocumentPage,
+              }),
+            },
+            {
+              path: 'documentos-legales/:documentVersionId',
+              lazy: async () => ({
+                Component: (await import('@/features/legal/LegalDocumentEditorPage'))
+                  .LegalDocumentEditorPage,
+              }),
+            },
+            {
+              path: 'auditoria',
+              lazy: async () => ({
+                Component: (await import('@/features/audit/AuditPage')).AuditPage,
+              }),
+            },
+            {
+              path: 'mantenimiento',
+              lazy: async () => ({
+                Component: (await import('@/features/maintenance/MaintenancePage')).MaintenancePage,
+              }),
+            },
             { path: '403', element: <ForbiddenPage /> },
             ...protectedExtras,
           ],
