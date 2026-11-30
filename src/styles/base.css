@@ -217,3 +217,40 @@ a {
   margin: 0;
   color: var(--color-text-muted);
 }
+
+.auth-card {
+  max-width: 28rem;
+  margin: var(--space-5) auto;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+}
+
+.auth-card__aside {
+  margin-top: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.auth-card__subtitle {
+  font-size: 1.125rem;
+}
+
+.dialog {
+  max-width: 32rem;
+  width: calc(100% - 2rem);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
