@@ -19,3 +19,18 @@ export function unitFixture(overrides: Partial<Schema<'AdminUnit'>> = {}): Schem
     ...overrides,
   };
 }
+
+export function termFixture(overrides: Partial<Schema<'AdminTerm'>> = {}): Schema<'AdminTerm'> {
+  return {
+    id: uuid(2001),
+    nombre: 'Privacidad',
+    categoria: 'Datos',
+    definicion: 'Derecho a controlar los datos personales.',
+    ejemplo: 'Elegir qué datos se comparten.',
+    fuenteUrl: null,
+    estado: 'BORRADOR',
+    version: 2,
+    tieneCambiosSinPublicar: false,
+    ...overrides,
+  };
+}
