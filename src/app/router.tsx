@@ -40,6 +40,24 @@ export function buildRoutes(protectedExtras: RouteObject[] = []): RouteObject[] 
                 Component: (await import('@/features/units/UnitEditorPage')).UnitEditorPage,
               }),
             },
+            {
+              path: 'diccionario',
+              lazy: async () => ({
+                Component: (await import('@/features/terms/TermsPage')).TermsPage,
+              }),
+            },
+            {
+              path: 'diccionario/nuevo',
+              lazy: async () => ({
+                Component: (await import('@/features/terms/TermEditorPage')).NewTermPage,
+              }),
+            },
+            {
+              path: 'diccionario/:termId',
+              lazy: async () => ({
+                Component: (await import('@/features/terms/TermEditorPage')).TermEditorPage,
+              }),
+            },
             { path: '403', element: <ForbiddenPage /> },
             ...protectedExtras,
           ],

@@ -102,7 +102,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/diccionario',
     permission: 'ADMIN_MANAGE',
     delivery: 'P04',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: { group: 'contenido', label: 'Diccionario' },
   },
   {
@@ -111,7 +111,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/diccionario/:termId',
     permission: 'ADMIN_MANAGE',
     delivery: 'P04',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {

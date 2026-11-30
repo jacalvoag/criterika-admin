@@ -21,3 +21,11 @@ Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-acept
 | `POST /admin/units/{unitId}/publish` | V05 | IMPLEMENTADA | `features/units/units.test.tsx` |
 | `POST /admin/units/{unitId}/disable` | V05 | IMPLEMENTADA | `features/units/units.test.tsx` |
 | `POST /admin/units/{unitId}/enable` | V05 | IMPLEMENTADA | `features/units/units.test.tsx` |
+| `GET /admin/terms` | V10 | IMPLEMENTADA | `features/terms/terms.test.tsx` |
+| `POST /admin/terms` | V11 | IMPLEMENTADA | `features/terms/terms.test.tsx` |
+| `GET /admin/terms/{termId}` | V11 | IMPLEMENTADA | `features/terms/terms.test.tsx` |
+| `PATCH /admin/terms/{termId}` | V11 | IMPLEMENTADA | `features/terms/terms.test.tsx` |
+| `DELETE /admin/terms/{termId}` | V11 | IMPLEMENTADA | `features/terms/terms.test.tsx` |
+| `POST /admin/terms/{termId}/publish` | V11 | IMPLEMENTADA | `features/terms/terms.test.tsx` |
+| `POST /admin/terms/{termId}/disable` | V11 | IMPLEMENTADA | `features/terms/terms.test.tsx` |
+| `POST /admin/terms/{termId}/enable` | V11 | IMPLEMENTADA | `features/terms/terms.test.tsx` |

@@ -15,8 +15,8 @@ Estados según [04-aceptacion.md](04-aceptacion.md). Ningún estado implica el s
 | V07 | Editor de nivel | P05 | PENDIENTE | | | |
 | V08 | Editor de actividad | P06 | PENDIENTE | | | |
 | V09 | Revisión de tablero | P06 | PENDIENTE | | | |
-| V10 | Diccionario | P04 | PENDIENTE | | | |
-| V11 | Editor de término | P04 | PENDIENTE | | | |
+| V10 | Diccionario | P04 | IMPLEMENTADA | feat/admin-diccionario | features/terms/terms.test.tsx | D01, D05 |
+| V11 | Editor de término | P04 | IMPLEMENTADA | feat/admin-diccionario | features/terms/terms.test.tsx | D01, D05 |
 | V12 | Carta de unidad | P07 | PENDIENTE | | | |
 | V13 | Evoluciones de carta | P07 | PENDIENTE | | | |
 | V14 | Listado de jugadores | P08 | PENDIENTE | | | |
