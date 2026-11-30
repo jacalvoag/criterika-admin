@@ -2,9 +2,31 @@
 
 Panel administrativo web de Criterika. Repositorio independiente de la aplicación móvil y del backend.
 
-## Estado inicial
+## Estado
 
-Este repositorio contiene la planificación e instrucciones de implementación. Las vistas todavía no están implementadas. El desarrollo de la aplicación se encarga a Claude por módulos y PR pequeños.
+La base técnica (P00) está en desarrollo; las vistas se incorporan por entregas. El estado de cada vista se registra en [docs/07-registro-avance.md](docs/07-registro-avance.md) y las dependencias abiertas en [docs/08-dependencias-abiertas.md](docs/08-dependencias-abiertas.md).
+
+## Desarrollo local
+
+Requiere Node 22 o superior (`.nvmrc`).
+
+```
+npm ci
+cp .env.example .env
+npm run dev
+```
+
+| Comando | Función |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con proxy de `/api/v1` hacia `DEV_PROXY_TARGET`. |
+| `npm run typecheck` | Comprobación de tipos. |
+| `npm run lint` | ESLint con reglas de accesibilidad. |
+| `npm run format:check` | Verifica el formato con Prettier. |
+| `npm test` | Pruebas unitarias y de componentes (servidor simulado). |
+| `npm run build` | Compilación de producción en `dist/`. |
+| `npm run check` | Todo lo anterior en secuencia. |
+
+Variables: `VITE_API_BASE_URL` es pública (por defecto `/api/v1`, mismo origen). `DEV_PROXY_TARGET` solo la usa el servidor de desarrollo. Ninguna variable debe contener secretos. Detalles en [docs/06-decisiones-p00.md](docs/06-decisiones-p00.md).
 
 ## Tecnología acordada
 
