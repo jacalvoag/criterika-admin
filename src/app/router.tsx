@@ -114,6 +114,24 @@ export function buildRoutes(protectedExtras: RouteObject[] = []): RouteObject[] 
                 Component: (await import('@/features/players/PlayerPage')).PlayerPage,
               }),
             },
+            {
+              path: 'jugadores/:playerId/sanciones',
+              lazy: async () => ({
+                Component: (await import('@/features/moderation/SanctionsPage')).SanctionsPage,
+              }),
+            },
+            {
+              path: 'revision',
+              lazy: async () => ({
+                Component: (await import('@/features/moderation/ReviewCasesPage')).ReviewCasesPage,
+              }),
+            },
+            {
+              path: 'revision/:caseId',
+              lazy: async () => ({
+                Component: (await import('@/features/moderation/ReviewCasePage')).ReviewCasePage,
+              }),
+            },
             { path: '403', element: <ForbiddenPage /> },
             ...protectedExtras,
           ],
