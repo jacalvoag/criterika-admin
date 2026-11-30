@@ -66,7 +66,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/unidades/:unitId/niveles',
     permission: 'ADMIN_MANAGE',
     delivery: 'P05',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {
@@ -75,7 +75,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/niveles/:levelId',
     permission: 'ADMIN_MANAGE',
     delivery: 'P05',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {

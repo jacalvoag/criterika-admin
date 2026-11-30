@@ -29,3 +29,14 @@ Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-acept
 | `POST /admin/terms/{termId}/publish` | V11 | IMPLEMENTADA | `features/terms/terms.test.tsx` |
 | `POST /admin/terms/{termId}/disable` | V11 | IMPLEMENTADA | `features/terms/terms.test.tsx` |
 | `POST /admin/terms/{termId}/enable` | V11 | IMPLEMENTADA | `features/terms/terms.test.tsx` |
+| `GET /admin/units/{unitId}/levels` | V06 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `POST /admin/units/{unitId}/levels` | V06 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `POST /admin/units/{unitId}/levels/order` | V06 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `GET /admin/levels/{levelId}` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `PATCH /admin/levels/{levelId}` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `DELETE /admin/levels/{levelId}` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `POST /admin/levels/{levelId}/publish` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `POST /admin/levels/{levelId}/disable` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `POST /admin/levels/{levelId}/enable` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `GET /admin/levels/{levelId}/activities` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `POST /admin/levels/{levelId}/activities/order` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
