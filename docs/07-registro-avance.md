@@ -13,8 +13,8 @@ Estados según [04-aceptacion.md](04-aceptacion.md). Ningún estado implica el s
 | V05 | Editor de unidad | P03 | IMPLEMENTADA | feat/admin-unidades | features/units/units.test.tsx | D01, D05 |
 | V06 | Niveles de una unidad | P05 | IMPLEMENTADA | feat/admin-niveles | features/levels/levels.test.tsx | D01, D05 |
 | V07 | Editor de nivel | P05 | IMPLEMENTADA | feat/admin-niveles | features/levels/levels.test.tsx | D01, D05 |
-| V08 | Editor de actividad | P06 | PENDIENTE | | | |
-| V09 | Revisión de tablero | P06 | PENDIENTE | | | |
+| V08 | Editor de actividad | P06 | IMPLEMENTADA | feat/admin-actividades | features/activities/activities.test.tsx | D01, D05 |
+| V09 | Revisión de tablero | P06 | IMPLEMENTADA | feat/admin-actividades | features/activities/activities.test.tsx | D01, D05 |
 | V10 | Diccionario | P04 | IMPLEMENTADA | feat/admin-diccionario | features/terms/terms.test.tsx | D01, D05 |
 | V11 | Editor de término | P04 | IMPLEMENTADA | feat/admin-diccionario | features/terms/terms.test.tsx | D01, D05 |
 | V12 | Carta de unidad | P07 | PENDIENTE | | | |

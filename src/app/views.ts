@@ -84,7 +84,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/actividades/:activityId',
     permission: 'ADMIN_MANAGE',
     delivery: 'P06',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {
@@ -93,7 +93,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/actividades/:activityId/tablero',
     permission: 'ADMIN_MANAGE',
     delivery: 'P06',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {
