@@ -11,7 +11,7 @@ describe('V03 inicio y dashboard (servidor simulado)', () => {
     renderApp(['/inicio']);
 
     expect(await screen.findByText('1,234')).toBeVisible();
-    expect(screen.getByText('Jugadores')).toBeVisible();
+    expect(screen.getByText('Jugadores', { selector: '.card__label' })).toBeVisible();
     expect(screen.getByText('Solicitudes de privacidad pendientes')).toBeVisible();
     expect(screen.getByText(/Generadas el/)).toBeVisible();
     expect(screen.getByText('Admin de prueba', { selector: 'dd' })).toBeVisible();
@@ -60,7 +60,7 @@ describe('V03 inicio y dashboard (servidor simulado)', () => {
     renderApp(['/inicio']);
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Servicio no disponible');
-    expect(screen.queryByText('Jugadores')).not.toBeInTheDocument();
+    expect(screen.queryByText('Jugadores', { selector: '.card__label' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Reintentar' })).toBeVisible();
   });
 
