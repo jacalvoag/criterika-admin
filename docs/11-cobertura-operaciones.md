@@ -64,3 +64,10 @@ Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-acept
 | `POST /admin/players/{playerId}/xp-adjustments` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
 | `POST /admin/players/{playerId}/life-adjustments` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
 | `POST /admin/players/{playerId}/progress-corrections` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
+| `GET /admin/players/{playerId}/sanctions` | V16 | IMPLEMENTADA | `features/moderation/moderation.test.tsx` |
+| `POST /admin/players/{playerId}/sanctions` | V16 | IMPLEMENTADA | `features/moderation/moderation.test.tsx` |
+| `GET /admin/sanctions/{sanctionId}` | V16 | IMPLEMENTADA | `features/moderation/moderation.test.tsx` |
+| `POST /admin/sanctions/{sanctionId}/revocations` | V16 | IMPLEMENTADA | `features/moderation/moderation.test.tsx` |
+| `GET /admin/review-cases` | V17 | IMPLEMENTADA | `features/moderation/moderation.test.tsx` |
+| `GET /admin/review-cases/{caseId}` | V17 | IMPLEMENTADA | `features/moderation/moderation.test.tsx` |
+| `POST /admin/review-cases/{caseId}/resolutions` | V17 | IMPLEMENTADA | `features/moderation/moderation.test.tsx` |

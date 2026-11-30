@@ -156,7 +156,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/jugadores/:playerId/sanciones',
     permission: 'ADMIN_MANAGE',
     delivery: 'P09',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {
@@ -165,7 +165,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/revision',
     permission: 'ADMIN_MANAGE',
     delivery: 'P09',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: { group: 'jugadores', label: 'Casos de revisión' },
   },
   {

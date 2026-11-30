@@ -134,3 +134,35 @@ export function adminPlayerFixture(
     },
   };
 }
+
+export function sanctionFixture(overrides: Partial<Schema<'Sanction'>> = {}): Schema<'Sanction'> {
+  return {
+    id: uuid(7001),
+    jugadorId: uuid(6001),
+    tipo: 'TEMPORAL',
+    motivo: 'Motivo privado de la sanción',
+    administradorId: uuid(900),
+    inicio: '2026-11-20T12:00:00Z',
+    venceEn: '2026-12-01T12:00:00Z',
+    levantadaEn: null,
+    vigente: true,
+    version: 2,
+    ...overrides,
+  };
+}
+
+export function reviewCaseFixture(
+  overrides: Partial<Schema<'ReviewCase'>> = {},
+): Schema<'ReviewCase'> {
+  return {
+    id: uuid(8501),
+    tipo: 'SALDO_INCONSISTENTE',
+    jugadorId: uuid(6001),
+    estado: 'PENDIENTE',
+    detectadoEn: '2026-11-29T05:00:00Z',
+    descripcion: 'El saldo no coincide con los movimientos.',
+    resueltoEn: null,
+    version: 3,
+    ...overrides,
+  };
+}
