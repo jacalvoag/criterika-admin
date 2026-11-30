@@ -38,6 +38,23 @@ describe('V20 documentos legales (servidor simulado)', () => {
   });
 });
 
+describe('V20 vigencia con lista incompleta', () => {
+  it('no declara vigente ninguna versión si faltan páginas', async () => {
+    mockServer.use(
+      authenticatedRefresh(),
+      http.get(`${base}/admin/legal/documents`, () =>
+        HttpResponse.json({ items: [old], nextCursor: 'siguiente' }),
+      ),
+    );
+    renderApp(['/documentos-legales']);
+
+    const table = await screen.findByRole('table', { name: 'Versiones de documentos legales' });
+    expect(within(table).getByText('Publicado', { selector: '.badge' })).toBeVisible();
+    expect(within(table).queryByText('Vigente')).toBeNull();
+    expect(screen.getByText('Vigencia sin determinar')).toBeVisible();
+  });
+});
+
 describe('V21 editor legal (servidor simulado)', () => {
   it('guarda un borrador nuevo con las finalidades y navega a su editor', async () => {
     let body: unknown = null;

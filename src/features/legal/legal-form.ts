@@ -76,9 +76,12 @@ export function formToInput(values: LegalForm): LegalDocumentInput {
   };
 }
 
-export type LegalStatus = 'BORRADOR' | 'VIGENTE' | 'HISTORICO';
+export type LegalStatus = 'BORRADOR' | 'VIGENTE' | 'HISTORICO' | 'PUBLICADO';
 
-export function legalStatuses(documents: LegalDocument[]): Map<string, LegalStatus> {
+export function legalStatuses(
+  documents: LegalDocument[],
+  complete: boolean,
+): Map<string, LegalStatus> {
   const current = new Map<string, string>();
   for (const document of documents) {
     if (!document.publicadoEn) continue;
@@ -90,6 +93,7 @@ export function legalStatuses(documents: LegalDocument[]): Map<string, LegalStat
   const result = new Map<string, LegalStatus>();
   for (const document of documents) {
     if (!document.publicadoEn) result.set(document.id, 'BORRADOR');
+    else if (!complete) result.set(document.id, 'PUBLICADO');
     else
       result.set(document.id, current.get(document.tipo) === document.id ? 'VIGENTE' : 'HISTORICO');
   }
