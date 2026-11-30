@@ -121,9 +121,7 @@ describe('V01 inicio de sesión (servidor simulado)', () => {
     mockServer.use(authenticatedRefresh());
     renderApp(['/ingresar']);
 
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Panel administrativo' }),
-    ).toBeVisible();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Inicio' })).toBeVisible();
   });
 });
 
@@ -197,10 +195,10 @@ describe('V02 código administrativo (servidor simulado)', () => {
     await user.type(screen.getByLabelText('Código'), '123456');
     await user.click(screen.getByRole('button', { name: 'Verificar código' }));
 
-    expect(await screen.findByText('Sesión iniciada como Ada Admin.')).toBeVisible();
+    expect(await screen.findByText('Sesión de Ada Admin')).toBeVisible();
     expect(body).toEqual({ codigo: '123456' });
     expect(services.manager.getSnapshot().status).toBe('authenticated');
-    expect(router.state.location.pathname).toBe('/');
+    expect(router.state.location.pathname).toBe('/inicio');
     expect(router.state.location.search).toBe('');
     expect(services.challenges.getSnapshot()).toBeNull();
   });
@@ -288,7 +286,7 @@ describe('guards y cierre de sesión (servidor simulado)', () => {
   it('muestra el aviso de sesión vencida y no deja datos protegidos', async () => {
     mockServer.use(authenticatedRefresh());
     const { services } = renderApp(['/']);
-    await screen.findByText(/Sesión iniciada como/);
+    await screen.findByText(/Sesión de /);
     mockServer.use(
       http.get(`${base}/admin/me`, () => problem(401, 'SESSION_EXPIRED')),
       http.post(`${base}/admin/auth/refresh`, () => problem(401, 'SESSION_EXPIRED')),
@@ -297,7 +295,7 @@ describe('guards y cierre de sesión (servidor simulado)', () => {
     await services.manager.revalidate();
 
     expect(await screen.findByText('Tu sesión venció')).toBeVisible();
-    expect(screen.queryByText(/Sesión iniciada como/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Sesión de /)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Cerrar sesión' })).not.toBeInTheDocument();
   });
 
@@ -308,7 +306,7 @@ describe('guards y cierre de sesión (servidor simulado)', () => {
     );
     const user = userEvent.setup();
     const { router, services } = renderApp(['/']);
-    await screen.findByText(/Sesión iniciada como/);
+    await screen.findByText(/Sesión de /);
 
     await user.click(screen.getByRole('button', { name: 'Cerrar sesión' }));
 
@@ -322,7 +320,7 @@ describe('guards y cierre de sesión (servidor simulado)', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/ingresar'));
     expect(router.state.location.state).toBeNull();
     expect(screen.getByRole('heading', { level: 1, name: 'Iniciar sesión' })).toBeVisible();
-    expect(screen.queryByText(/Sesión iniciada como/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Sesión de /)).not.toBeInTheDocument();
   });
 
   it('el estado de error de conexión no cierra la sesión y permite reintentar', async () => {
@@ -339,6 +337,6 @@ describe('guards y cierre de sesión (servidor simulado)', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Sin conexión con el servidor');
     await user.click(screen.getByRole('button', { name: 'Reintentar' }));
 
-    expect(await screen.findByText(/Sesión iniciada como/)).toBeVisible();
+    expect(await screen.findByText(/Sesión de /)).toBeVisible();
   });
 });

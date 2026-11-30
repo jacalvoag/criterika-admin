@@ -8,7 +8,7 @@ Estados según [04-aceptacion.md](04-aceptacion.md). Ningún estado implica el s
 | --- | --- | --- | --- | --- | --- | --- |
 | V01 | Inicio de sesión | P01 | IMPLEMENTADA | feat/admin-acceso | `access-flow.test.tsx` (servidor simulado) | D01, D02, D05 |
 | V02 | Código administrativo | P01 | IMPLEMENTADA | feat/admin-acceso | `access-flow.test.tsx` (servidor simulado) | D02, D05 |
-| V03 | Inicio y dashboard | P02 | PENDIENTE | | | |
+| V03 | Inicio y dashboard | P02 | IMPLEMENTADA | feat/admin-dashboard | `dashboard.test.tsx` (servidor simulado) | D01, D05 |
 | V04 | Listado de unidades | P03 | PENDIENTE | | | |
 | V05 | Editor de unidad | P03 | PENDIENTE | | | |
 | V06 | Niveles de una unidad | P05 | PENDIENTE | | | |
