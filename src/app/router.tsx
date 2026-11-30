@@ -1,28 +1,41 @@
 import { createBrowserRouter, createMemoryRouter, type RouteObject } from 'react-router-dom';
+import { LoginPage } from '@/features/auth/LoginPage';
+import { PublicOnly, RequireAuth } from '@/features/auth/RequireAuth';
+import { VerifyCodePage } from '@/features/auth/VerifyCodePage';
+import { AppShell } from './AppShell';
 import { BasePage } from './pages/BasePage';
 import { ForbiddenPage } from './pages/ForbiddenPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { buildNavItems, Shell } from '@/shared/ui/Shell';
-import { isNavigable, viewRegistry } from './views';
 
-const navItems = buildNavItems(viewRegistry.filter(isNavigable));
-
-export const routes: RouteObject[] = [
-  {
-    path: '/',
-    element: <Shell navItems={navItems} />,
-    children: [
-      { index: true, element: <BasePage /> },
-      { path: '403', element: <ForbiddenPage /> },
-      { path: '*', element: <NotFoundPage /> },
-    ],
-  },
-];
-
-export function createAppRouter() {
-  return createBrowserRouter(routes);
+export function buildRoutes(protectedExtras: RouteObject[] = []): RouteObject[] {
+  return [
+    {
+      path: '/',
+      element: <AppShell />,
+      children: [
+        {
+          element: <PublicOnly />,
+          children: [{ path: 'ingresar', element: <LoginPage /> }],
+        },
+        { path: 'verificar-codigo', element: <VerifyCodePage /> },
+        {
+          element: <RequireAuth />,
+          children: [
+            { index: true, element: <BasePage /> },
+            { path: '403', element: <ForbiddenPage /> },
+            ...protectedExtras,
+          ],
+        },
+        { path: '*', element: <NotFoundPage /> },
+      ],
+    },
+  ];
 }
 
-export function createTestRouter(initialEntries: string[]) {
-  return createMemoryRouter(routes, { initialEntries });
+export function createAppRouter() {
+  return createBrowserRouter(buildRoutes());
+}
+
+export function createTestRouter(initialEntries: string[], protectedExtras: RouteObject[] = []) {
+  return createMemoryRouter(buildRoutes(protectedExtras), { initialEntries });
 }
