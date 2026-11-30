@@ -46,3 +46,13 @@ Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-acept
 | `DELETE /admin/activities/{activityId}` | V08 | IMPLEMENTADA | `features/activities/activities.test.tsx` |
 | `POST /admin/activities/{activityId}/board-generations` | V09 | IMPLEMENTADA | `features/activities/activities.test.tsx` |
 | `POST /admin/activities/{activityId}/board-approval` | V09 | IMPLEMENTADA | `features/activities/activities.test.tsx` |
+| `GET /admin/units/{unitId}/card` | V12 | IMPLEMENTADA | `features/cards/cards.test.tsx` |
+| `PUT /admin/units/{unitId}/card` | V12, V13 | IMPLEMENTADA | `features/cards/cards.test.tsx` |
+| `GET /admin/cards/{cardId}` | V13 | IMPLEMENTADA | `features/cards/cards.test.tsx` |
+| `POST /admin/cards/{cardId}/publish` | V12 | IMPLEMENTADA | `features/cards/cards.test.tsx` |
+| `POST /admin/cards/{cardId}/disable` | V12 | IMPLEMENTADA | `features/cards/cards.test.tsx` |
+| `POST /admin/cards/{cardId}/enable` | V12 | IMPLEMENTADA | `features/cards/cards.test.tsx` |
+| `POST /admin/cards/{cardId}/evolutions/{stage}/disable` | V13 | IMPLEMENTADA | `features/cards/cards.test.tsx` |
+| `POST /admin/cards/{cardId}/evolutions/{stage}/enable` | V13 | IMPLEMENTADA | `features/cards/cards.test.tsx` |
+| `POST /admin/media` | V12, V13 (componente de medios) | IMPLEMENTADA | `features/cards/cards.test.tsx` |
+| `DELETE /admin/media/{mediaId}` | V12, V13 (componente de medios) | IMPLEMENTADA | `features/cards/cards.test.tsx` |

@@ -120,7 +120,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/unidades/:unitId/carta',
     permission: 'ADMIN_MANAGE',
     delivery: 'P07',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {
@@ -129,7 +129,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/cartas/:cardId/evoluciones',
     permission: 'ADMIN_MANAGE',
     delivery: 'P07',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {
