@@ -4,6 +4,7 @@ import { formatInstant } from '@/shared/api/format';
 import { DataTable } from '@/shared/ui/DataTable';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { LoadMore } from '@/shared/ui/LoadMore';
+import { Notice } from '@/shared/ui/Notice';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { ResourceState } from '@/shared/ui/ResourceState';
 import { StatusBadge } from '@/shared/ui/StatusBadge';
@@ -15,11 +16,12 @@ const statusView: Record<LegalStatus, { label: string; tone: 'neutral' | 'succes
     BORRADOR: { label: 'Borrador', tone: 'warning' },
     VIGENTE: { label: 'Vigente', tone: 'success' },
     HISTORICO: { label: 'Histórico', tone: 'neutral' },
+    PUBLICADO: { label: 'Publicado', tone: 'neutral' },
   };
 
 export function LegalDocumentsPage() {
   const list = useCursorList<LegalDocument>(legalKeys.list, '/admin/legal/documents');
-  const statuses = legalStatuses(list.items);
+  const statuses = legalStatuses(list.items, !list.hasNextPage);
 
   return (
     <div className="stack">
@@ -32,6 +34,12 @@ export function LegalDocumentsPage() {
           </Link>
         }
       />
+      {list.hasNextPage ? (
+        <Notice tone="warning" title="Vigencia sin determinar">
+          Hay más versiones sin cargar; la versión vigente se indica solo cuando la lista está
+          completa.
+        </Notice>
+      ) : null}
       <ResourceState
         isPending={list.isPending}
         error={list.error}
