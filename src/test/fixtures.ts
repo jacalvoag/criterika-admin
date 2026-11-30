@@ -196,3 +196,40 @@ export function privacyRequestFixture(
     ...overrides,
   };
 }
+
+export function legalDocumentFixture(
+  overrides: Partial<Schema<'AdminLegalDocument'>> = {},
+): Schema<'AdminLegalDocument'> {
+  return {
+    id: uuid(9501),
+    tipo: 'TERMINOS',
+    version: '2026-11',
+    contenidoMarkdown: `# Términos\n\n${'Texto de prueba para los términos. '.repeat(3)}`,
+    tipoCambio: 'EDITORIAL',
+    finalidades: [],
+    publicadoEn: null,
+    sha256: null,
+    versionRecurso: 2,
+    ...overrides,
+  };
+}
+
+export function auditEventFixture(
+  overrides: Partial<Schema<'AuditEvent'>> = {},
+): Schema<'AuditEvent'> {
+  return {
+    id: uuid(9601),
+    administradorId: uuid(9602),
+    actorTipo: 'ADMINISTRADOR',
+    accion: 'UNIDAD_PUBLICADA',
+    recursoTipo: 'unidad',
+    recursoId: uuid(9603),
+    ocurridoEn: '2026-11-29T12:00:00Z',
+    motivo: 'Motivo registrado del evento',
+    cambios: [{ campo: 'estado', anterior: 'BORRADOR', posterior: 'PUBLICADO' }],
+    requestId: uuid(9604),
+    resultado: 'CONFIRMADO',
+    expiraEn: '2027-11-29T12:00:00Z',
+    ...overrides,
+  };
+}
