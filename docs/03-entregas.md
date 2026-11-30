@@ -4,7 +4,11 @@
 
 Partir de `develop`, crear una rama por entrega y abrir PR contra `develop`. Antes de avanzar comprobar que la base compartida requerida está integrada. Mantener commits pequeños y PR revisables; si una entrega crece demasiado, dividirla por comportamiento sin dejar rutas que finjan funcionar.
 
-No fusionar ni desplegar automáticamente. La publicación del panel y la configuración de AWS se coordinan por separado con José. No modificar RDS desde el frontend ni ejecutar fixtures contra la API desplegada.
+José autorizó el 30 de noviembre de 2026 que Claude fusione sus PR de este repositorio a `develop` cuando tipos, build, lint y pruebas relevantes estén comprobados y no haya fallos bloqueantes. No se requiere repetir la autorización para cada PR. Integración inicial: #1 (P00), después actualizar/retargetear #2 (P01) a `develop` y fusionarlo; luego P02 desde `develop`. Conservar la historia mediante merge commit y no reescribir ramas compartidas.
+
+La fusión en `develop` no equivale a aceptación operativa: D01, D02, D03 y D05 siguen abiertas hasta aportar su evidencia o decisión correspondiente. No inventar permisos, recursos de marca ni pruebas reales para cerrar esas dependencias. Se puede continuar con módulos independientes.
+
+No fusionar a `main`, habilitar auto-merge, desplegar, modificar AWS, RDS o el backend con esta autorización. La publicación del panel y la configuración de AWS se coordinan por separado con José. No ejecutar fixtures contra la API desplegada.
 
 ## Secuencia
 

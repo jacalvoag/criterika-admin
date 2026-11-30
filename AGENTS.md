@@ -12,7 +12,10 @@ No implementar una segunda API, conectarse desde el navegador a PostgreSQL ni tr
 - Crear una rama por módulo desde `develop`, por ejemplo `feat/admin-acceso`.
 - Abrir los PR contra `develop`, con commits pequeños y lógicos.
 - Usar la identidad de Git configurada; no inventar autores o firmas.
-- No fusionar, habilitar auto-merge, desplegar ni modificar AWS, RDS o el backend como parte de esta tarea.
+- Autorización de José del 30 de noviembre de 2026: Claude puede fusionar sus PR de este panel a `develop`, sin pedir una nueva autorización por cada PR, tras comprobar tipos, build, lint y pruebas relevantes y resolver fallos bloqueantes.
+- Integrar primero #1 (P00); después actualizar y cambiar la base de #2 (P01) a `develop` y fusionarlo. Usar merge commit para conservar la historia de las ramas apiladas. Crear P02 desde el `develop` actualizado.
+- Las dependencias documentadas pueden seguir abiertas sin frenar el desarrollo de módulos independientes; no convertir por ello IMPLEMENTADA en INTEGRADA o ACEPTADA.
+- Esta autorización no incluye fusionar a `main`, habilitar auto-merge, desplegar ni modificar AWS, RDS o el backend.
 - Evitar PR que implementen todo el panel de una vez. Cambios de base compartida deben preceder a sus consumidores.
 
 ## Arquitectura

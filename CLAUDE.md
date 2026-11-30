@@ -24,3 +24,9 @@ Después completar P02–P11, sin omitir ninguna vista o acción de la matriz. N
 Por cada PR, enumerar vistas y operaciones cubiertas, pruebas ejecutadas, dependencias abiertas y cómo comprobarlo. Utilizar los estados PENDIENTE, EN_DESARROLLO, IMPLEMENTADA, INTEGRADA y ACEPTADA con la evidencia indicada en el documento de aceptación.
 
 El siguiente trabajo consiste en implementar el panel; esta planificación no representa vistas ya construidas.
+
+## Autorización de integración — 30 de noviembre de 2026
+
+José autoriza a Claude a fusionar los PR del panel a `develop` conforme a los controles de AGENTS.md, sin pedir permiso por cada fusión. Integrar #1 antes de #2; tras #1, cambiar la base de #2 a `develop`, actualizar y comprobarlo antes de fusionar. Continuar P02 desde `develop` actualizado.
+
+Conservar las dependencias D01/D02/D03/D05 documentadas y el estado real de cada vista. Esta autorización no habilita fusiones a `main`, auto-merge, despliegues ni cambios de infraestructura o backend.
