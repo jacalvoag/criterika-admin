@@ -31,12 +31,12 @@ export type CursorPage<T> = {
   nextCursor: string | null;
 };
 
-export function useCursorList<T>(
+export function useCursorList<T, P extends CursorPage<T> = CursorPage<T>>(
   key: QueryKey,
   path: string,
   params: Record<string, QueryValue> = {},
   options: { enabled?: boolean } = {},
-): UseInfiniteQueryResult<{ pages: CursorPage<T>[]; pageParams: unknown[] }> & {
+): UseInfiniteQueryResult<{ pages: P[]; pageParams: unknown[] }> & {
   items: T[];
 } {
   const query = useInfiniteQuery({
@@ -44,7 +44,7 @@ export function useCursorList<T>(
     enabled: options.enabled ?? true,
     initialPageParam: null as string | null,
     queryFn: async ({ pageParam, signal }) => {
-      const response = await apiRequest<CursorPage<T>>({
+      const response = await apiRequest<P>({
         path,
         signal,
         query: { limit: 20, ...params, cursor: pageParam },

@@ -12,3 +12,12 @@ Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-acept
 | `GET /admin/me` | Sesión | IMPLEMENTADA | `features/auth/access-flow.test.tsx` |
 | `POST /auth/reauthentications` | Reautenticación | IMPLEMENTADA | `features/auth/reauth.test.tsx` |
 | `GET /admin/dashboard` | V03 | IMPLEMENTADA | `features/dashboard/dashboard.test.tsx` |
+| `GET /admin/units` | V04 | IMPLEMENTADA | `features/units/units.test.tsx` |
+| `POST /admin/units` | V04 | IMPLEMENTADA | `features/units/units.test.tsx` |
+| `POST /admin/units/order` | V04 | IMPLEMENTADA | `features/units/units.test.tsx` |
+| `GET /admin/units/{unitId}` | V05 | IMPLEMENTADA | `features/units/units.test.tsx` |
+| `PATCH /admin/units/{unitId}` | V05 | IMPLEMENTADA | `features/units/units.test.tsx` |
+| `DELETE /admin/units/{unitId}` | V05 | IMPLEMENTADA | `features/units/units.test.tsx` |
+| `POST /admin/units/{unitId}/publish` | V05 | IMPLEMENTADA | `features/units/units.test.tsx` |
+| `POST /admin/units/{unitId}/disable` | V05 | IMPLEMENTADA | `features/units/units.test.tsx` |
+| `POST /admin/units/{unitId}/enable` | V05 | IMPLEMENTADA | `features/units/units.test.tsx` |

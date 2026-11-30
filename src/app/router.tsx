@@ -28,6 +28,18 @@ export function buildRoutes(protectedExtras: RouteObject[] = []): RouteObject[] 
           children: [
             { index: true, element: <Navigate to="/inicio" replace /> },
             { path: 'inicio', element: <DashboardPage /> },
+            {
+              path: 'unidades',
+              lazy: async () => ({
+                Component: (await import('@/features/units/UnitsPage')).UnitsPage,
+              }),
+            },
+            {
+              path: 'unidades/:unitId',
+              lazy: async () => ({
+                Component: (await import('@/features/units/UnitEditorPage')).UnitEditorPage,
+              }),
+            },
             { path: '403', element: <ForbiddenPage /> },
             ...protectedExtras,
           ],
