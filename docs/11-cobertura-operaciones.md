@@ -40,3 +40,9 @@ Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-acept
 | `POST /admin/levels/{levelId}/enable` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
 | `GET /admin/levels/{levelId}/activities` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
 | `POST /admin/levels/{levelId}/activities/order` | V07 | IMPLEMENTADA | `features/levels/levels.test.tsx` |
+| `POST /admin/levels/{levelId}/activities` | V08 | IMPLEMENTADA | `features/activities/activities.test.tsx` |
+| `GET /admin/activities/{activityId}` | V08, V09 | IMPLEMENTADA | `features/activities/activities.test.tsx` |
+| `PATCH /admin/activities/{activityId}` | V08 | IMPLEMENTADA | `features/activities/activities.test.tsx` |
+| `DELETE /admin/activities/{activityId}` | V08 | IMPLEMENTADA | `features/activities/activities.test.tsx` |
+| `POST /admin/activities/{activityId}/board-generations` | V09 | IMPLEMENTADA | `features/activities/activities.test.tsx` |
+| `POST /admin/activities/{activityId}/board-approval` | V09 | IMPLEMENTADA | `features/activities/activities.test.tsx` |

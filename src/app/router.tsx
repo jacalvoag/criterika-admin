@@ -70,6 +70,26 @@ export function buildRoutes(protectedExtras: RouteObject[] = []): RouteObject[] 
                 Component: (await import('@/features/levels/LevelEditorPage')).LevelEditorPage,
               }),
             },
+            {
+              path: 'niveles/:levelId/actividades/nueva',
+              lazy: async () => ({
+                Component: (await import('@/features/activities/ActivityEditorPage'))
+                  .NewActivityPage,
+              }),
+            },
+            {
+              path: 'actividades/:activityId',
+              lazy: async () => ({
+                Component: (await import('@/features/activities/ActivityEditorPage'))
+                  .ActivityEditorPage,
+              }),
+            },
+            {
+              path: 'actividades/:activityId/tablero',
+              lazy: async () => ({
+                Component: (await import('@/features/activities/BoardReviewPage')).BoardReviewPage,
+              }),
+            },
             { path: '403', element: <ForbiddenPage /> },
             ...protectedExtras,
           ],
