@@ -1,4 +1,4 @@
-import { isApiError, isNetworkError, type FieldIssue } from './problem';
+import { ContractError, isApiError, isNetworkError, type FieldIssue } from './problem';
 
 export type ErrorKind =
   | 'network'
@@ -122,6 +122,19 @@ export function describeError(error: unknown): ErrorDescription {
       retryAfterSeconds: error.retryAfterSeconds,
       fieldIssues: error.fieldIssues,
       retryable: kind === 'rateLimited' || kind === 'unavailable' || kind === 'server',
+      outcomeUncertain: false,
+    };
+  }
+
+  if (error instanceof ContractError) {
+    return {
+      kind: 'server',
+      title: 'Respuesta inesperada del servidor',
+      detail: 'El servidor respondió con un formato distinto al contrato. Avisa al equipo técnico.',
+      requestId: null,
+      retryAfterSeconds: null,
+      fieldIssues: [],
+      retryable: false,
       outcomeUncertain: false,
     };
   }

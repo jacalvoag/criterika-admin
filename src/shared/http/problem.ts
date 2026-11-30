@@ -54,6 +54,13 @@ export class NetworkError extends Error {
   }
 }
 
+export class ContractError extends Error {
+  constructor(readonly operation: string) {
+    super(`La respuesta de ${operation} no coincide con el contrato.`);
+    this.name = 'ContractError';
+  }
+}
+
 export function isApiError(error: unknown): error is ApiError {
   return error instanceof ApiError;
 }
