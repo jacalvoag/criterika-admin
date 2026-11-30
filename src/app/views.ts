@@ -48,7 +48,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/unidades',
     permission: 'ADMIN_MANAGE',
     delivery: 'P03',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: { group: 'contenido', label: 'Unidades' },
   },
   {
@@ -57,7 +57,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/unidades/:unitId',
     permission: 'ADMIN_MANAGE',
     delivery: 'P03',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {
@@ -242,4 +242,9 @@ export const navGroupOrder: readonly NavGroup[] = [
 
 export function isNavigable(view: ViewDefinition): boolean {
   return view.status !== 'PENDIENTE' && view.nav !== null;
+}
+
+export function isImplemented(id: string): boolean {
+  const view = viewRegistry.find((candidate) => candidate.id === id);
+  return view !== undefined && view.status !== 'PENDIENTE';
 }
