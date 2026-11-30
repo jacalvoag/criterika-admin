@@ -34,3 +34,39 @@ export function termFixture(overrides: Partial<Schema<'AdminTerm'>> = {}): Schem
     ...overrides,
   };
 }
+
+export function levelFixture(overrides: Partial<Schema<'AdminLevel'>> = {}): Schema<'AdminLevel'> {
+  return {
+    id: uuid(3001),
+    unidadId: uuid(1001),
+    nombre: 'Nivel de prueba',
+    tipo: 'NORMAL',
+    orden: 1,
+    estado: 'BORRADOR',
+    tieneCambiosSinPublicar: false,
+    terminosIds: [],
+    actividadesBorrador: [],
+    revisionPublicada: null,
+    version: 5,
+    ...overrides,
+  };
+}
+
+export function activityFixture(
+  overrides: Partial<Schema<'AdminActivity'>> = {},
+): Schema<'AdminActivity'> {
+  return {
+    id: uuid(4001),
+    nivelId: uuid(3001),
+    posicion: 1,
+    instrucciones: 'Relaciona cada concepto',
+    contenido: {
+      tipo: 'RELACIONAR',
+      parejas: [],
+    } as unknown as Schema<'AdminActivity'>['contenido'],
+    criterio: {} as unknown as Schema<'AdminActivity'>['criterio'],
+    generacion: null,
+    version: 1,
+    ...overrides,
+  };
+}

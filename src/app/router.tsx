@@ -58,6 +58,18 @@ export function buildRoutes(protectedExtras: RouteObject[] = []): RouteObject[] 
                 Component: (await import('@/features/terms/TermEditorPage')).TermEditorPage,
               }),
             },
+            {
+              path: 'unidades/:unitId/niveles',
+              lazy: async () => ({
+                Component: (await import('@/features/levels/LevelsPage')).LevelsPage,
+              }),
+            },
+            {
+              path: 'niveles/:levelId',
+              lazy: async () => ({
+                Component: (await import('@/features/levels/LevelEditorPage')).LevelEditorPage,
+              }),
+            },
             { path: '403', element: <ForbiddenPage /> },
             ...protectedExtras,
           ],

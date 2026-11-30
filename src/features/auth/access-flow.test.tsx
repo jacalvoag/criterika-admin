@@ -319,7 +319,7 @@ describe('guards y cierre de sesión (servidor simulado)', () => {
     await router.navigate('/');
     await waitFor(() => expect(router.state.location.pathname).toBe('/ingresar'));
     expect(router.state.location.state).toBeNull();
-    expect(screen.getByRole('heading', { level: 1, name: 'Iniciar sesión' })).toBeVisible();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Iniciar sesión' })).toBeVisible();
     expect(screen.queryByText(/Sesión de /)).not.toBeInTheDocument();
   });
 
