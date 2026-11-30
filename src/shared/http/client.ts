@@ -18,6 +18,7 @@ export type RequestOptions = {
   idempotencyKey?: string;
   ifMatch?: string;
   signal?: AbortSignal;
+  withCredentials?: boolean;
   expect?: 'json' | 'blob' | 'none';
 };
 
@@ -27,6 +28,7 @@ export type ApiResponse<T> = {
   etag: string | null;
   requestId: string | null;
   replayed: boolean;
+  serverDate: Date | null;
 };
 
 export const CSRF_HEADER = 'X-CSRF-Guard';
@@ -80,7 +82,7 @@ async function send(options: RequestOptions, accessToken: string | null): Promis
       method,
       headers: buildHeaders(options, accessToken),
       body: buildBody(options),
-      credentials: auth === 'refresh-cookie' ? 'include' : 'same-origin',
+      credentials: auth === 'refresh-cookie' || options.withCredentials ? 'include' : 'same-origin',
       cache: 'no-store',
       referrerPolicy: 'no-referrer',
       signal: options.signal,
@@ -89,6 +91,12 @@ async function send(options: RequestOptions, accessToken: string | null): Promis
     if (error instanceof DOMException && error.name === 'AbortError') throw error;
     throw new NetworkError(method !== 'GET');
   }
+}
+
+function parseServerDate(value: string | null): Date | null {
+  if (!value) return null;
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
 async function readData<T>(response: Response, expect: RequestOptions['expect']): Promise<T> {
@@ -121,5 +129,6 @@ export async function apiRequest<T = void>(options: RequestOptions): Promise<Api
     etag: response.headers.get('etag'),
     requestId: response.headers.get('x-request-id'),
     replayed: response.headers.get('idempotency-replayed') === 'true',
+    serverDate: parseServerDate(response.headers.get('date')),
   };
 }

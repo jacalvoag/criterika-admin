@@ -255,3 +255,17 @@ describe('apiRequest (servidor simulado)', () => {
     expect(response.data).toBeUndefined();
   });
 });
+
+describe('apiRequest (opciones de navegador)', () => {
+  it('lee la fecha del servidor para corregir relojes locales desfasados', async () => {
+    mockServer.use(
+      http.get(`${base}/admin/me`, () =>
+        HttpResponse.json({}, { headers: { Date: 'Mon, 30 Nov 2026 18:00:00 GMT' } }),
+      ),
+    );
+
+    const response = await apiRequest({ path: '/admin/me' });
+
+    expect(response.serverDate?.toISOString()).toBe('2026-11-30T18:00:00.000Z');
+  });
+});
