@@ -23,8 +23,8 @@ Estados según [04-aceptacion.md](04-aceptacion.md). Ningún estado implica el s
 | V15 | Expediente del jugador | P08 | IMPLEMENTADA | feat/admin-jugadores | features/players/players.test.tsx | D01, D05 |
 | V16 | Sanciones de un jugador | P09 | IMPLEMENTADA | feat/admin-moderacion | features/moderation/moderation.test.tsx | D01, D05 |
 | V17 | Casos de revisión | P09 | IMPLEMENTADA | feat/admin-moderacion | features/moderation/moderation.test.tsx | D01, D05 |
-| V18 | Bandeja de privacidad | P10 | PENDIENTE | | | |
-| V19 | Expediente de privacidad | P10 | PENDIENTE | | | |
+| V18 | Bandeja de privacidad | P10 | IMPLEMENTADA | feat/admin-privacidad | features/privacy/privacy.test.tsx | D01, D05 |
+| V19 | Expediente de privacidad | P10 | IMPLEMENTADA | feat/admin-privacidad | features/privacy/privacy.test.tsx | D01, D05 |
 | V20 | Documentos legales | P11 | PENDIENTE | | | |
 | V21 | Editor/publicación legal | P11 | PENDIENTE | | | |
 | V22 | Auditoría | P11 | PENDIENTE | | | |

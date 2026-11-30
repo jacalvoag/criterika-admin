@@ -166,3 +166,33 @@ export function reviewCaseFixture(
     ...overrides,
   };
 }
+
+export function privacyRequestFixture(
+  overrides: Partial<Schema<'AdminPrivacyRequest'>> = {},
+): Schema<'AdminPrivacyRequest'> {
+  return {
+    id: uuid(9001),
+    folio: 'PRIV-2026-0001',
+    tipo: 'ACCESO',
+    estado: 'EN_REVISION',
+    alcance: 'TODOS_MIS_DATOS',
+    descripcion: 'Solicito conocer los datos que se conservan de mi cuenta.',
+    creadaEn: '2026-11-20T10:00:00Z',
+    limiteRespuestaEn: '2026-12-15T10:00:00Z',
+    limiteEjecucionEn: null,
+    identidadVerificada: true,
+    resolucion: null,
+    completadaEn: null,
+    version: 4,
+    usuarioId: null,
+    nombreSolicitante: 'Titular de prueba',
+    correoNotificaciones: 'titular@example.test',
+    evidenciasMediaIds: [],
+    mensajes: [],
+    ejecuciones: [],
+    rectificacionesSolicitadas: [],
+    finalidadesSolicitadasIds: [],
+    avisos: [],
+    ...overrides,
+  };
+}

@@ -174,7 +174,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/privacidad',
     permission: 'ADMIN_PRIVACY',
     delivery: 'P10',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: { group: 'privacidad', label: 'Solicitudes' },
   },
   {
@@ -183,7 +183,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/privacidad/:requestId',
     permission: 'ADMIN_PRIVACY',
     delivery: 'P10',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {

@@ -71,3 +71,12 @@ Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-acept
 | `GET /admin/review-cases` | V17 | IMPLEMENTADA | `features/moderation/moderation.test.tsx` |
 | `GET /admin/review-cases/{caseId}` | V17 | IMPLEMENTADA | `features/moderation/moderation.test.tsx` |
 | `POST /admin/review-cases/{caseId}/resolutions` | V17 | IMPLEMENTADA | `features/moderation/moderation.test.tsx` |
+| `GET /admin/privacy/requests` | V18 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
+| `GET /admin/privacy/requests/{requestId}` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
+| `POST /admin/privacy/requests/{requestId}/identity-checks` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
+| `POST /admin/privacy/requests/{requestId}/messages` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
+| `POST /admin/privacy/requests/{requestId}/extensions` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
+| `POST /admin/privacy/requests/{requestId}/resolutions` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
+| `POST /admin/privacy/requests/{requestId}/executions` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
+| `GET /admin/privacy/executions/{privacyExecutionId}` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |
+| `GET /admin/privacy/requests/{requestId}/export` | V19 | IMPLEMENTADA | `features/privacy/privacy.test.tsx` |

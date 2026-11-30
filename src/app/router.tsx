@@ -132,6 +132,20 @@ export function buildRoutes(protectedExtras: RouteObject[] = []): RouteObject[] 
                 Component: (await import('@/features/moderation/ReviewCasePage')).ReviewCasePage,
               }),
             },
+            {
+              path: 'privacidad',
+              lazy: async () => ({
+                Component: (await import('@/features/privacy/PrivacyRequestsPage'))
+                  .PrivacyRequestsPage,
+              }),
+            },
+            {
+              path: 'privacidad/:requestId',
+              lazy: async () => ({
+                Component: (await import('@/features/privacy/PrivacyRequestPage'))
+                  .PrivacyRequestPage,
+              }),
+            },
             { path: '403', element: <ForbiddenPage /> },
             ...protectedExtras,
           ],
