@@ -138,7 +138,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/jugadores',
     permission: 'ADMIN_MANAGE',
     delivery: 'P08',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: { group: 'jugadores', label: 'Jugadores' },
   },
   {
@@ -147,7 +147,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/jugadores/:playerId',
     permission: 'ADMIN_MANAGE',
     delivery: 'P08',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {

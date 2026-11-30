@@ -89,3 +89,48 @@ export function cardFixture(overrides: Partial<Schema<'AdminCard'>> = {}): Schem
     ...overrides,
   };
 }
+
+export function playerFixture(
+  overrides: Partial<Schema<'PlayerSummary'>> = {},
+): Schema<'PlayerSummary'> {
+  return {
+    id: uuid(6001),
+    nombreVisible: 'Jugador de prueba',
+    estado: 'ACTIVA',
+    creadaEn: '2026-10-01T15:00:00Z',
+    ...overrides,
+  };
+}
+
+export function adminPlayerFixture(
+  overrides: Partial<Schema<'PlayerSummary'>> = {},
+): Schema<'AdminPlayer'> {
+  return {
+    jugador: playerFixture(overrides),
+    economia: {
+      gemas: 420,
+      xp: 1300,
+      vidas: {
+        totales: 4,
+        disponibles: 3,
+        reservadas: 1,
+        maximo: 5,
+        proximaRegeneracionEn: null,
+      },
+      racha: {
+        dias: 6,
+        ultimaFechaLocalAprobada: '2026-11-29',
+        zonaHoraria: 'America/Mexico_City',
+      },
+      calculadaEn: '2026-11-30T20:00:00Z',
+    },
+    progreso: {
+      unidadesCompletadas: 1,
+      nivelesCompletados: 5,
+      siguienteNivelId: null,
+      cartasObtenidas: 1,
+      evolucionesObtenidas: 2,
+      terminosDesbloqueados: 7,
+    },
+  };
+}
