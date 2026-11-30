@@ -23,13 +23,8 @@ describe('shell del panel (servidor simulado)', () => {
     mockServer.use(authenticatedRefresh());
     renderApp(['/']);
 
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Panel administrativo' }),
-    ).toBeVisible();
-    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
-    expect(
-      screen.getByText(`Sesión iniciada como ${adminSession().administrador.nombre}.`),
-    ).toBeVisible();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Inicio' })).toBeVisible();
+    expect(screen.getByText(adminSession().administrador.nombre, { selector: 'dd' })).toBeVisible();
   });
 
   it('resuelve rutas inexistentes con una página 404', async () => {

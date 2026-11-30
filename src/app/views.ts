@@ -21,7 +21,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/ingresar',
     permission: null,
     delivery: 'P01',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {
@@ -30,7 +30,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/verificar-codigo',
     permission: null,
     delivery: 'P01',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: null,
   },
   {
@@ -39,7 +39,7 @@ export const viewRegistry: readonly ViewDefinition[] = [
     path: '/inicio',
     permission: 'AUTH_ADMIN',
     delivery: 'P02',
-    status: 'PENDIENTE',
+    status: 'IMPLEMENTADA',
     nav: { group: 'inicio', label: 'Inicio' },
   },
   {

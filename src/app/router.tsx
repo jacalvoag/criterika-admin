@@ -1,9 +1,14 @@
-import { createBrowserRouter, createMemoryRouter, type RouteObject } from 'react-router-dom';
+import {
+  createBrowserRouter,
+  createMemoryRouter,
+  Navigate,
+  type RouteObject,
+} from 'react-router-dom';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { PublicOnly, RequireAuth } from '@/features/auth/RequireAuth';
 import { VerifyCodePage } from '@/features/auth/VerifyCodePage';
 import { AppShell } from './AppShell';
-import { BasePage } from './pages/BasePage';
+import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { ForbiddenPage } from './pages/ForbiddenPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -21,7 +26,8 @@ export function buildRoutes(protectedExtras: RouteObject[] = []): RouteObject[] 
         {
           element: <RequireAuth />,
           children: [
-            { index: true, element: <BasePage /> },
+            { index: true, element: <Navigate to="/inicio" replace /> },
+            { path: 'inicio', element: <DashboardPage /> },
             { path: '403', element: <ForbiddenPage /> },
             ...protectedExtras,
           ],

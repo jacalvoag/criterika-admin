@@ -16,6 +16,7 @@ export type AppServices = {
 
 export type ServiceOverrides = {
   channel?: BroadcastLike | null;
+  retryQueries?: boolean;
 };
 
 function openChannel(): BroadcastLike | null {
@@ -24,7 +25,7 @@ function openChannel(): BroadcastLike | null {
 }
 
 export function createAppServices(overrides: ServiceOverrides = {}): AppServices {
-  const queryClient = createQueryClient();
+  const queryClient = createQueryClient({ retry: overrides.retryQueries });
   const challenges = new ChallengeStore();
   const manager = new SessionManager({
     onCleared: () => {
