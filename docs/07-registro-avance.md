@@ -6,8 +6,8 @@ Estados según [04-aceptacion.md](04-aceptacion.md). Ningún estado implica el s
 
 | ID | Vista | Entrega | Estado | Rama / PR | Pruebas | Dependencias abiertas |
 | --- | --- | --- | --- | --- | --- | --- |
-| V01 | Inicio de sesión | P01 | PENDIENTE | | | |
-| V02 | Código administrativo | P01 | PENDIENTE | | | |
+| V01 | Inicio de sesión | P01 | IMPLEMENTADA | feat/admin-acceso | `access-flow.test.tsx` (servidor simulado) | D01, D02, D05 |
+| V02 | Código administrativo | P01 | IMPLEMENTADA | feat/admin-acceso | `access-flow.test.tsx` (servidor simulado) | D02, D05 |
 | V03 | Inicio y dashboard | P02 | PENDIENTE | | | |
 | V04 | Listado de unidades | P03 | PENDIENTE | | | |
 | V05 | Editor de unidad | P03 | PENDIENTE | | | |
@@ -36,7 +36,8 @@ Estados según [04-aceptacion.md](04-aceptacion.md). Ningún estado implica el s
 | --- | --- | --- | --- |
 | Cliente HTTP, errores, idempotencia | P00 | IMPLEMENTADA | Pruebas con servidor simulado (MSW). Sin integración real. |
 | Shell y accesibilidad base | P00 | IMPLEMENTADA | Pruebas con Testing Library; sin revisión visual en navegador. |
-| Sesión, permisos, reautenticación | P01 | PENDIENTE | |
+| Sesión, refresh, logout, reautenticación | P01 | IMPLEMENTADA | Ver [09-p01-acceso.md](09-p01-acceso.md). Pruebas con servidor simulado; sin integración real. |
+| Permisos por rol | P01 | EN_DESARROLLO | Bloqueado por D01: el contrato no devuelve permisos. |
 | Medios | P03 / P07 | PENDIENTE | |
 
 ## Dependencias abiertas del backend
