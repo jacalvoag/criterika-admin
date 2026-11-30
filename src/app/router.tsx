@@ -90,6 +90,18 @@ export function buildRoutes(protectedExtras: RouteObject[] = []): RouteObject[] 
                 Component: (await import('@/features/activities/BoardReviewPage')).BoardReviewPage,
               }),
             },
+            {
+              path: 'unidades/:unitId/carta',
+              lazy: async () => ({
+                Component: (await import('@/features/cards/CardPage')).CardPage,
+              }),
+            },
+            {
+              path: 'cartas/:cardId/evoluciones',
+              lazy: async () => ({
+                Component: (await import('@/features/cards/EvolutionsPage')).EvolutionsPage,
+              }),
+            },
             { path: '403', element: <ForbiddenPage /> },
             ...protectedExtras,
           ],

@@ -70,3 +70,22 @@ export function activityFixture(
     ...overrides,
   };
 }
+
+export function cardFixture(overrides: Partial<Schema<'AdminCard'>> = {}): Schema<'AdminCard'> {
+  return {
+    id: uuid(5001),
+    unidadId: uuid(1001),
+    nombre: 'Carta de prueba',
+    descripcion: 'Descripción de la carta',
+    estado: 'BORRADOR',
+    imagenBaseMediaId: uuid(8001),
+    evoluciones: [
+      { etapa: 1, imagenMediaId: uuid(8002), habilitada: true, costoGemas: 150 },
+      { etapa: 2, imagenMediaId: uuid(8003), habilitada: true, costoGemas: 300 },
+      { etapa: 3, imagenMediaId: null, habilitada: true, costoGemas: 500 },
+    ],
+    version: 3,
+    tieneCambiosSinPublicar: false,
+    ...overrides,
+  };
+}

@@ -468,3 +468,11 @@ a {
 .board__cell--block {
   background: var(--color-surface-strong);
 }
+
+.media-preview {
+  max-inline-size: 12rem;
+  max-block-size: 12rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  object-fit: contain;
+}
