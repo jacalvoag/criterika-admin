@@ -23,6 +23,7 @@ export default defineConfig(({ mode }) => {
       globals: true,
       setupFiles: ['./src/test/setup.ts'],
       css: false,
+      exclude: ['**/node_modules/**', 'e2e/**'],
       env: { VITE_API_BASE_URL: 'http://api.test/api/v1' },
       restoreMocks: true,
     },

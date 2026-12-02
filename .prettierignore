@@ -5,3 +5,5 @@ coverage
 *.md
 src/api/schema.d.ts
 contracts
+test-results
+playwright-report
