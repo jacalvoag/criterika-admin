@@ -1,4 +1,5 @@
 import { useId, type ComponentPropsWithRef } from 'react';
+import { joinIds } from './field-description';
 
 type TextAreaFieldProps = Omit<ComponentPropsWithRef<'textarea'>, 'id'> & {
   label: string;
@@ -6,11 +7,17 @@ type TextAreaFieldProps = Omit<ComponentPropsWithRef<'textarea'>, 'id'> & {
   error?: string;
 };
 
-export function TextAreaField({ label, hint, error, ...textareaProps }: TextAreaFieldProps) {
+export function TextAreaField({
+  label,
+  hint,
+  error,
+  'aria-describedby': extraDescribedBy,
+  ...textareaProps
+}: TextAreaFieldProps) {
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
-  const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ');
+  const describedBy = joinIds(hint && hintId, error && errorId, extraDescribedBy);
 
   return (
     <div className="field">
@@ -28,7 +35,7 @@ export function TextAreaField({ label, hint, error, ...textareaProps }: TextArea
         id={id}
         className="field__control field__control--area"
         aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy || undefined}
+        aria-describedby={describedBy}
       />
       {error ? (
         <span id={errorId} className="field__error">

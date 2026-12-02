@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { useCursorList } from '@/shared/api/queries';
+import { joinIds } from '@/shared/ui/field-description';
 import { ErrorNotice } from '@/shared/ui/ErrorNotice';
 import { LoadMore } from '@/shared/ui/LoadMore';
 import { TextField } from '@/shared/ui/TextField';
@@ -16,6 +17,8 @@ type TermPickerProps = {
 };
 
 export function TermPicker({ legend, selected, onChange, max = 100, error }: TermPickerProps) {
+  const countId = useId();
+  const errorId = useId();
   const [draft, setDraft] = useState('');
   const [search, setSearch] = useState('');
   const query = search.trim();
@@ -37,9 +40,9 @@ export function TermPicker({ legend, selected, onChange, max = 100, error }: Ter
   const hidden = selected.filter((id) => !loadedIds.has(id));
 
   return (
-    <fieldset className="field">
+    <fieldset className="field" aria-describedby={joinIds(countId, error && errorId)}>
       <legend className="field__label">{legend}</legend>
-      <p className="field__hint">
+      <p id={countId} className="field__hint">
         {selected.length} de {max} términos seleccionados.
       </p>
       <div role="search" className="toolbar">
@@ -90,7 +93,11 @@ export function TermPicker({ legend, selected, onChange, max = 100, error }: Ter
         isLoading={list.isFetchingNextPage}
         onLoadMore={() => void list.fetchNextPage()}
       />
-      {error ? <span className="field__error">{error}</span> : null}
+      {error ? (
+        <span id={errorId} className="field__error">
+          {error}
+        </span>
+      ) : null}
     </fieldset>
   );
 }

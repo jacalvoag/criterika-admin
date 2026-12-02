@@ -10,6 +10,13 @@ export function ErrorNotice({ error, onRetry }: ErrorNoticeProps) {
     <div role="alert" className="notice notice--error">
       <p className="notice__title">{error.title}</p>
       <p>{error.detail}</p>
+      {error.fieldIssues.length > 0 ? (
+        <ul>
+          {error.fieldIssues.map((issue, position) => (
+            <li key={`${position}-${issue.message}`}>{issue.message}</li>
+          ))}
+        </ul>
+      ) : null}
       {error.outcomeUncertain ? (
         <p>
           El resultado de la operación es incierto. Consulta el estado del recurso antes de repetir

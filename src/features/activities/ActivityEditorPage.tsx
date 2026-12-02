@@ -7,9 +7,9 @@ import { levelKeys, type AdminActivities } from '@/features/levels/api';
 import { useAdminResource } from '@/shared/api/queries';
 import { useAdminMutation } from '@/shared/api/use-admin-mutation';
 import { useUnsavedChanges } from '@/shared/forms/use-unsaved-changes';
-import type { ErrorDescription } from '@/shared/http/describe-error';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
 import { ConflictNotice } from '@/shared/ui/ConflictNotice';
+import { useServerFormErrors } from '@/shared/forms/use-server-form-errors';
 import { ErrorNotice } from '@/shared/ui/ErrorNotice';
 import { Notice } from '@/shared/ui/Notice';
 import { PageHeader } from '@/shared/ui/PageHeader';
@@ -24,6 +24,7 @@ import {
   activityTypeLabel,
   activityTypeOptions,
   emptyActivityForm,
+  activityServerMap,
   toActivityInput,
   type ActivityForm,
   type ActivityType,
@@ -35,23 +36,6 @@ import {
   updateActivity,
   type AdminActivity,
 } from './api';
-
-function ServerIssues({ error }: { error: ErrorDescription }) {
-  return (
-    <div className="stack">
-      <ErrorNotice error={error} />
-      {error.fieldIssues.length > 0 ? (
-        <ul>
-          {error.fieldIssues.map((issue) => (
-            <li key={`${issue.path}-${issue.message}`}>
-              {issue.path}: {issue.message}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
-  );
-}
 
 function NewActivity({ levelId }: { levelId: string }) {
   const navigate = useNavigate();
@@ -72,6 +56,11 @@ function NewActivity({ levelId }: { levelId: string }) {
     },
     invalidate: [levelKeys.activities(levelId), levelKeys.detail(levelId)],
   });
+  const createGeneral = useServerFormErrors(
+    form.setError,
+    create.description,
+    activityServerMap(tipo as ActivityType),
+  );
   const createdId = create.data?.id ?? null;
   const blocker = useUnsavedChanges(form.formState.isDirty && createdId === null);
 
@@ -101,8 +90,8 @@ function NewActivity({ levelId }: { levelId: string }) {
               void composition.refetch();
             }}
           />
-        ) : create.description ? (
-          <ServerIssues error={create.description} />
+        ) : createGeneral ? (
+          <ErrorNotice error={createGeneral} />
         ) : null}
         <form noValidate onSubmit={form.handleSubmit((values) => create.mutate(values))}>
           <SelectField
@@ -157,6 +146,7 @@ function ActivityEditor({ activity, onReload }: { activity: AdminActivity; onRel
     invalidate: [levelKeys.activities(activity.nivelId), levelKeys.detail(activity.nivelId)],
     onSuccess: () => void navigate(`/niveles/${activity.nivelId}`, { replace: true }),
   });
+  const saveGeneral = useServerFormErrors(form.setError, save.description, activityServerMap(tipo));
   const conflict = save.conflict || remove.conflict;
 
   return (
@@ -189,7 +179,7 @@ function ActivityEditor({ activity, onReload }: { activity: AdminActivity; onRel
           ) : null}
         </Notice>
       ) : null}
-      {save.description && !save.conflict ? <ServerIssues error={save.description} /> : null}
+      {saveGeneral && !save.conflict ? <ErrorNotice error={saveGeneral} /> : null}
       {remove.description && !remove.conflict ? <ErrorNotice error={remove.description} /> : null}
       <form noValidate onSubmit={form.handleSubmit((values) => save.mutate(values))}>
         <SelectField

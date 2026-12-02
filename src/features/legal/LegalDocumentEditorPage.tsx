@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { formatInstant } from '@/shared/api/format';
 import { useAdminResource } from '@/shared/api/queries';
 import { useAdminMutation } from '@/shared/api/use-admin-mutation';
+import type { ServerFieldMap } from '@/shared/forms/server-paths';
 import { useServerFormErrors } from '@/shared/forms/use-server-form-errors';
 import { useUnsavedChanges } from '@/shared/forms/use-unsaved-changes';
 import { MarkdownPreview } from '@/shared/markdown/MarkdownPreview';
@@ -36,7 +37,15 @@ import {
   type LegalForm,
 } from './legal-form';
 
-const LEGAL_FIELDS = ['tipo', 'version', 'tipoCambio', 'contenidoMarkdown', 'finalidades'];
+const LEGAL_FIELDS: ServerFieldMap = [
+  'tipo',
+  'version',
+  'tipoCambio',
+  'contenidoMarkdown',
+  { server: 'finalidades', form: 'finalidades.root' },
+  { server: 'finalidades.*.id', form: 'finalidades.*.purposeId' },
+  { server: 'finalidades.*.descripcion', form: 'finalidades.*.descripcion' },
+];
 
 const typeOptions = (Object.keys(typeLabels) as LegalDocument['tipo'][]).map((value) => ({
   value,
@@ -87,9 +96,16 @@ function LegalFields({ form }: { form: UseFormReturn<LegalForm> }) {
         error={errors.contenidoMarkdown?.message}
         {...form.register('contenidoMarkdown')}
       />
-      <fieldset className="fieldset">
+      <fieldset
+        className="fieldset"
+        aria-describedby={
+          (errors.finalidades?.message ?? errors.finalidades?.root?.message)
+            ? 'finalidades-hint finalidades-error'
+            : 'finalidades-hint'
+        }
+      >
         <legend>Finalidades del tratamiento</legend>
-        <p className="field__hint">
+        <p id="finalidades-hint" className="field__hint">
           Solo finalidades necesarias para operar la aplicación; no se admiten fines publicitarios
           ni tratamientos secundarios.
         </p>
@@ -114,8 +130,10 @@ function LegalFields({ form }: { form: UseFormReturn<LegalForm> }) {
             </button>
           </div>
         ))}
-        {errors.finalidades?.message ? (
-          <span className="field__error">{errors.finalidades.message}</span>
+        {(errors.finalidades?.message ?? errors.finalidades?.root?.message) ? (
+          <span id="finalidades-error" className="field__error">
+            {errors.finalidades?.message ?? errors.finalidades?.root?.message}
+          </span>
         ) : null}
         <button
           type="button"

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ConfirmDialog } from './ConfirmDialog';
 import { DataTable } from './DataTable';
+import { TextField } from './TextField';
 import { StatusBadge } from './StatusBadge';
 import { Tabs } from './Tabs';
 
@@ -72,6 +73,102 @@ describe('ConfirmDialog', () => {
 
     expect(await screen.findByRole('alert')).toBeVisible();
     expect(onClose).not.toHaveBeenCalled();
+  });
+});
+
+describe('ConfirmDialog accesible', () => {
+  it('lleva el foco al motivo inválido y lo asocia con ayuda y error sin alertas duplicadas', async () => {
+    const onConfirm = vi.fn(() => Promise.resolve());
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <ConfirmDialog
+        title="Publicar"
+        description="Se publicará."
+        confirmLabel="Publicar"
+        requireReason
+        onConfirm={onConfirm}
+        onClose={onClose}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Publicar' }));
+
+    const reason = screen.getByLabelText('Motivo');
+    expect(reason).toHaveFocus();
+    expect(reason).toBeInvalid();
+    expect(reason).toHaveAccessibleDescription(
+      /Entre 10 y 500 caracteres.*Escribe entre 10 y 500 caracteres\./,
+    );
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('conserva el texto y muestra en el motivo el rechazo del servidor', async () => {
+    const { ApiError } = await import('@/shared/http/problem');
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <ConfirmDialog
+        title="Publicar"
+        description="Se publicará."
+        confirmLabel="Publicar"
+        requireReason
+        onConfirm={() =>
+          Promise.reject(
+            new ApiError({
+              status: 422,
+              code: 'INVALID_REQUEST',
+              fieldIssues: [{ path: 'motivo', code: 'X', message: 'Motivo no aceptado.' }],
+            }),
+          )
+        }
+        onClose={onClose}
+      />,
+    );
+
+    await user.type(screen.getByLabelText('Motivo'), 'motivo de prueba largo');
+    await user.click(screen.getByRole('button', { name: 'Publicar' }));
+
+    const reason = screen.getByLabelText('Motivo');
+    await waitFor(() => expect(reason).toHaveFocus());
+    expect(reason).toHaveValue('motivo de prueba largo');
+    expect(reason).toHaveAccessibleDescription(/Motivo no aceptado\./);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('comunica el estado pendiente en una región de estado', async () => {
+    let finish: () => void = () => undefined;
+    const user = userEvent.setup();
+    render(
+      <ConfirmDialog
+        title="Eliminar"
+        description="Se eliminará."
+        confirmLabel="Eliminar"
+        onConfirm={() => new Promise<void>((resolve) => (finish = resolve))}
+        onClose={() => undefined}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Eliminar' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Procesando la operación…');
+    finish();
+  });
+});
+
+describe('TextField', () => {
+  it('combina ayuda, error y asociaciones externas sin sobrescribirlas', () => {
+    render(
+      <>
+        <p id="externa">Aviso externo</p>
+        <TextField label="Nombre" hint="Ayuda" error="Error" aria-describedby="externa" />
+      </>,
+    );
+
+    const field = screen.getByLabelText('Nombre');
+    expect(field).toBeInvalid();
+    expect(field).toHaveAccessibleDescription('Ayuda Error Aviso externo');
   });
 });
 

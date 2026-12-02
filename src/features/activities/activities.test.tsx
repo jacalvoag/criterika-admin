@@ -153,7 +153,9 @@ describe('V08 editor de actividad (servidor simulado)', () => {
       screen.getByLabelText('Opción 2 de la pregunta 1'),
       'Información de una persona',
     );
-    await user.click(screen.getByLabelText('Marcar opción 2 de la pregunta 1 como correcta'));
+    await user.click(
+      screen.getByRole('radio', { name: 'Respuesta correcta: opción 2 de la pregunta 1' }),
+    );
     await user.type(screen.getByLabelText('Explicación 1'), 'Identifica a una persona.');
     await user.click(screen.getByRole('button', { name: 'Crear actividad' }));
 
@@ -239,9 +241,10 @@ describe('V08 editor de actividad (servidor simulado)', () => {
     await user.type(instructions, ' extra');
     await user.click(screen.getByRole('button', { name: 'Guardar cambios' }));
 
-    expect(
-      await screen.findByText(/contenido\.parejas\.0\.izquierda: Texto repetido\./),
-    ).toBeVisible();
+    const field = await screen.findByLabelText('Carta A 1');
+    await waitFor(() => expect(field).toBeInvalid());
+    expect(field).toHaveAccessibleDescription('Texto repetido.');
+    expect(screen.getByLabelText('Carta A 2')).toBeValid();
   });
 
   it('retira la actividad del borrador y vuelve al nivel', async () => {

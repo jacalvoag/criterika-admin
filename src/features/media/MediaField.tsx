@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useAdminMutation } from '@/shared/api/use-admin-mutation';
 import { ErrorNotice } from '@/shared/ui/ErrorNotice';
+import { joinIds } from '@/shared/ui/field-description';
 import {
   deleteMedia,
   formatBytes,
@@ -22,6 +23,8 @@ type MediaFieldProps = {
 export function MediaField({ label, uso, value, onChange, hint, error }: MediaFieldProps) {
   const inputId = useId();
   const hintId = useId();
+  const localErrorId = useId();
+  const errorId = useId();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [localError, setLocalError] = useState<string | null>(null);
@@ -91,7 +94,8 @@ export function MediaField({ label, uso, value, onChange, hint, error }: MediaFi
         id={inputId}
         type="file"
         accept="image/png,image/jpeg,image/webp"
-        aria-describedby={hintId}
+        aria-invalid={localError || error ? true : undefined}
+        aria-describedby={joinIds(hintId, localError && localErrorId, error && errorId)}
         onChange={(event) => {
           const selected = event.target.files?.[0] ?? null;
           upload.reset();
@@ -106,7 +110,7 @@ export function MediaField({ label, uso, value, onChange, hint, error }: MediaFi
         }}
       />
       {localError ? (
-        <p role="alert" className="field__error">
+        <p id={localErrorId} role="alert" className="field__error">
           {localError}
         </p>
       ) : null}
@@ -144,7 +148,11 @@ export function MediaField({ label, uso, value, onChange, hint, error }: MediaFi
           </button>
         ) : null}
       </div>
-      {error ? <span className="field__error">{error}</span> : null}
+      {error ? (
+        <span id={errorId} className="field__error">
+          {error}
+        </span>
+      ) : null}
     </fieldset>
   );
 }

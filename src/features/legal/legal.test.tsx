@@ -90,6 +90,45 @@ describe('V21 editor legal (servidor simulado)', () => {
     expect(await screen.findByText('Borrador editable.')).toBeVisible();
   });
 
+  it('asocia el error del servidor a la finalidad y propiedad exactas', async () => {
+    mockServer.use(
+      authenticatedRefresh(),
+      http.post(`${base}/admin/legal/documents`, () =>
+        problem(422, 'INVALID_REQUEST', {
+          errors: [
+            { path: 'finalidades.1.id', code: 'DUPLICATE', message: 'Identificador repetido.' },
+            { path: 'finalidades', code: 'LIMIT', message: 'Revisa el conjunto.' },
+            { path: 'campo_desconocido', code: 'X', message: 'Dato no reconocido.' },
+          ],
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderApp(['/documentos-legales/nuevo']);
+
+    await user.type(await screen.findByLabelText('Versión'), '2026-11');
+    await user.type(
+      screen.getByLabelText('Contenido (Markdown)'),
+      '# Términos\n\nTexto suficiente para superar el mínimo de cincuenta caracteres exigido.',
+    );
+    for (const index of [1, 2]) {
+      await user.click(screen.getByRole('button', { name: 'Agregar finalidad' }));
+      await user.type(
+        screen.getByLabelText(`Identificador de la finalidad ${index}`),
+        `operar_${index}`,
+      );
+      await user.type(screen.getByLabelText(`Descripción de la finalidad ${index}`), 'Operar.');
+    }
+    await user.click(screen.getByRole('button', { name: 'Guardar borrador' }));
+
+    const second = await screen.findByLabelText('Identificador de la finalidad 2');
+    await waitFor(() => expect(second).toBeInvalid());
+    expect(second).toHaveAccessibleDescription('Identificador repetido.');
+    expect(screen.getByLabelText('Identificador de la finalidad 1')).toBeValid();
+    expect(screen.getByText('Revisa el conjunto.')).toBeVisible();
+    expect(screen.getByText('Dato no reconocido.')).toBeVisible();
+  });
+
   it('rechaza contenido demasiado corto antes de enviar', async () => {
     mockServer.use(authenticatedRefresh());
     const user = userEvent.setup();
