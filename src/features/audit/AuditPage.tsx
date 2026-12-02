@@ -18,6 +18,16 @@ const actorLabels: Record<AuditEvent['actorTipo'], string> = {
   MANTENIMIENTO: 'Mantenimiento',
 };
 
+function actorName(event: AuditEvent): string {
+  if (event.actorTipo !== 'ADMINISTRADOR') return actorLabels[event.actorTipo];
+  return (
+    event.administradorNombre?.trim() ||
+    (event.administradorId
+      ? `Administrador (${event.administradorId})`
+      : 'Administrador sin nombre disponible')
+  );
+}
+
 type Filters = {
   accion: string;
   recursoTipo: string;
@@ -73,8 +83,8 @@ function EventDetail({ eventId, onClose }: { eventId: string; onClose: () => voi
                 <ResultBadge resultado={event.resultado} />
               </dd>
               <dt>Actor</dt>
-              <dd>{actorLabels[event.actorTipo]}</dd>
-              <dt>Administrador</dt>
+              <dd>{actorName(event)}</dd>
+              <dt>Identificador del administrador</dt>
               <dd>{event.administradorId ?? 'No aplica'}</dd>
               <dt>Recurso</dt>
               <dd>
@@ -204,7 +214,7 @@ export function AuditPage() {
                 { id: 'fecha', header: 'Fecha', cell: (event) => formatInstant(event.ocurridoEn) },
                 { id: 'accion', header: 'Acción', cell: (event) => event.accion },
                 { id: 'recurso', header: 'Recurso', cell: (event) => event.recursoTipo },
-                { id: 'actor', header: 'Actor', cell: (event) => actorLabels[event.actorTipo] },
+                { id: 'actor', header: 'Actor', cell: (event) => actorName(event) },
                 {
                   id: 'resultado',
                   header: 'Resultado',

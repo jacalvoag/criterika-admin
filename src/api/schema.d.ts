@@ -4097,6 +4097,8 @@ export interface components {
             /** Format: uuid */
             id: string;
             administradorId: string | null;
+            /** @description Nombre y apellidos actuales de la cuenta administradora autora. No es una captura histórica; null si no aplica o ya no está disponible. */
+            administradorNombre: string | null;
             /** @enum {string} */
             actorTipo: "JUGADOR" | "ADMINISTRADOR" | "SISTEMA" | "MANTENIMIENTO";
             accion: string;
