@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { formatInstant, toInstant } from '@/shared/api/format';
+import { searchStatus, type SearchIntent } from '@/shared/a11y/search-status';
 import { useAdminResource, useCursorList } from '@/shared/api/queries';
 import { DataTable } from '@/shared/ui/DataTable';
 import { Drawer } from '@/shared/ui/Drawer';
+import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { LoadMore } from '@/shared/ui/LoadMore';
 import { PageHeader } from '@/shared/ui/PageHeader';
@@ -140,6 +142,7 @@ export function AuditPage() {
   const [draft, setDraft] = useState<Filters>(emptyFilters);
   const [applied, setApplied] = useState<Filters>(emptyFilters);
   const [selected, setSelected] = useState<string | null>(null);
+  const [intent, setIntent] = useState<SearchIntent>(null);
   const list = useCursorList<AuditEvent>(auditKeys.list, '/admin/audit-events', toParams(applied));
 
   const update = (field: keyof Filters) => (event: { target: { value: string } }) =>
@@ -148,6 +151,7 @@ export function AuditPage() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     setApplied(draft);
+    setIntent('search');
   };
 
   return (
@@ -189,11 +193,21 @@ export function AuditPage() {
           onClick={() => {
             setDraft(emptyFilters);
             setApplied(emptyFilters);
+            setIntent('clear');
           }}
         >
           Limpiar
         </button>
       </form>
+      <StatusMessage
+        message={searchStatus({
+          intent,
+          isPending: list.isPending,
+          count: list.items.length,
+          hasMore: Boolean(list.hasNextPage),
+          noun: { singular: 'evento', plural: 'eventos' },
+        })}
+      />
       <ResourceState
         isPending={list.isPending}
         error={list.error}

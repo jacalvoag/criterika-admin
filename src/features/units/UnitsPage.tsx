@@ -3,6 +3,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Schema } from '@/api/types';
+import { moveProps, reorderStartProps, useReorderFocus } from '@/shared/forms/use-reorder-focus';
+import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { useAdminMutation } from '@/shared/api/use-admin-mutation';
 import { useCursorList } from '@/shared/api/queries';
 import { useServerFormErrors } from '@/shared/forms/use-server-form-errors';
@@ -70,16 +72,22 @@ export function UnitsPage() {
   const catalogVersion = list.data?.pages[0]?.versionCatalogo ?? null;
   const allLoaded = !list.hasNextPage;
 
+  const { message: reorderMessage, moved, entered, left } = useReorderFocus();
+
   const reorder = useAdminMutation<{ ids: string[]; version: number }, UnitsPage>({
     request: (variables, { idempotencyKey }) =>
       reorderUnits(variables.ids, variables.version, idempotencyKey),
     invalidate: [unitKeys.list],
-    onSuccess: () => setReordering(false),
+    onSuccess: () => {
+      setReordering(false);
+      left('Orden guardado.');
+    },
   });
 
   const startReorder = () => {
     setOrder(list.items);
     setReordering(true);
+    entered();
   };
 
   const move = (index: number, delta: number) => {
@@ -91,6 +99,7 @@ export function UnitsPage() {
     next[index] = other;
     next[target] = current;
     setOrder(next);
+    moved(current.id, delta < 0 ? 'up' : 'down', current.nombre, target + 1, order.length);
   };
 
   const rows = reordering ? order : list.items;
@@ -106,6 +115,7 @@ export function UnitsPage() {
               type="button"
               className="button button--secondary"
               onClick={startReorder}
+              {...reorderStartProps}
               disabled={!allLoaded || list.items.length < 2 || catalogVersion === null}
             >
               Reordenar
@@ -113,6 +123,7 @@ export function UnitsPage() {
           )
         }
       />
+      <StatusMessage message={reorderMessage} />
       {reorder.description ? (
         reorder.conflict ? (
           <ConflictNotice
@@ -145,6 +156,7 @@ export function UnitsPage() {
             onClick={() => {
               reorder.reset();
               setReordering(false);
+              left('Reordenamiento cancelado.');
             }}
           >
             Cancelar
@@ -200,6 +212,7 @@ export function UnitsPage() {
                                   className="button button--secondary"
                                   disabled={unit.estructuraFijada || index === 0}
                                   aria-label={`Subir ${unit.nombre}`}
+                                  {...moveProps(unit.id, 'up')}
                                   onClick={() => move(index, -1)}
                                 >
                                   Subir
@@ -209,6 +222,7 @@ export function UnitsPage() {
                                   className="button button--secondary"
                                   disabled={unit.estructuraFijada || index === order.length - 1}
                                   aria-label={`Bajar ${unit.nombre}`}
+                                  {...moveProps(unit.id, 'down')}
                                   onClick={() => move(index, 1)}
                                 >
                                   Bajar

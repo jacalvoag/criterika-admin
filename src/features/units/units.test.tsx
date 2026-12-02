@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { authenticatedRefresh, base, problem } from '@/test/auth-handlers';
 import { unitFixture, uuid } from '@/test/fixtures';
@@ -29,6 +29,43 @@ describe('V04 listado de unidades (servidor simulado)', () => {
     );
     expect(within(table).getByText('Fijada')).toBeVisible();
     expect(within(table).getAllByText('Borrador')).toHaveLength(3);
+  });
+
+  it('no deja el título de la vista anterior mientras carga el detalle', async () => {
+    mockServer.use(
+      authenticatedRefresh(),
+      listHandler(),
+      http.get(`${base}/admin/units/${uuid(2)}`, async () => {
+        await delay(150);
+        return HttpResponse.json(unitB);
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp(['/unidades']);
+
+    await waitFor(() => expect(document.title).toBe('Unidades · Criterika · Panel administrativo'));
+    await user.click(await screen.findByRole('link', { name: 'Unidad B' }));
+
+    await waitFor(() => expect(document.title).toBe('Criterika · Panel administrativo'));
+    await waitFor(() => expect(document.title).toContain('Unidad B'));
+    const announcer = screen
+      .getAllByRole('status')
+      .find((node) => node.textContent?.includes('Unidad B'));
+    expect(announcer).toBeDefined();
+  });
+
+  it('usa un título descriptivo cuando el recurso no existe y no duplica el aviso', async () => {
+    mockServer.use(
+      authenticatedRefresh(),
+      http.get(`${base}/admin/units/${uuid(40)}`, () => problem(404, 'NOT_FOUND')),
+    );
+    renderApp([`/unidades/${uuid(40)}`]);
+
+    await screen.findByRole('alert');
+    await waitFor(() =>
+      expect(document.title).toBe('Recurso no encontrado · Criterika · Panel administrativo'),
+    );
+    expect(screen.getAllByText('Recurso no encontrado')).toHaveLength(1);
   });
 
   it('muestra el estado vacío', async () => {
@@ -113,6 +150,28 @@ describe('V04 listado de unidades (servidor simulado)', () => {
     expect(seen!.headers.get('if-match')).toBe('"v7"');
     expect(seen!.headers.get('idempotency-key')).toBeTruthy();
     expect(seen!.body).toEqual({ idsOrdenados: [uuid(1), uuid(3), uuid(2)] });
+  });
+
+  it('conserva el foco en el elemento movido y anuncia su posición', async () => {
+    mockServer.use(authenticatedRefresh(), listHandler());
+    const user = userEvent.setup();
+    renderApp(['/unidades']);
+    await screen.findByRole('table', { name: 'Unidades' });
+
+    await user.click(screen.getByRole('button', { name: 'Reordenar' }));
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Subir Unidad B' })).toHaveFocus(),
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Bajar Unidad B' }));
+    expect(screen.getByRole('button', { name: 'Bajar Unidad B' })).toBeDisabled();
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Subir Unidad B' })).toHaveFocus(),
+    );
+    expect(screen.getByText(/Unidad B ahora está en la posición 3 de 3/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Reordenar' })).toHaveFocus());
   });
 
   it('un 412 al reordenar pide recargar y no sobrescribe', async () => {

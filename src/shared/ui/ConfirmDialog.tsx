@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import pose from '@/assets/brand/jaguar-pose.png';
+import { useDialogFocus } from '@/shared/a11y/use-dialog-focus';
 import { planServerIssues } from '@/shared/forms/server-paths';
 import { describeError, type ErrorDescription } from '@/shared/http/describe-error';
 import { ErrorNotice } from './ErrorNotice';
@@ -30,9 +31,7 @@ export function ConfirmDialog({
   onClose,
 }: ConfirmDialogProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const returnFocus = useRef<HTMLElement | null>(
-    document.activeElement instanceof HTMLElement ? document.activeElement : null,
-  );
+  const cancelRef = useRef<HTMLButtonElement | null>(null);
   const titleId = useId();
   const descriptionId = useId();
   const reasonId = useId();
@@ -44,12 +43,7 @@ export function ConfirmDialog({
   const [pending, setPending] = useState(false);
   const [failure, setFailure] = useState<ErrorDescription | null>(null);
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (dialog && !dialog.open) dialog.showModal();
-    const target = returnFocus.current;
-    return () => target?.focus();
-  }, []);
+  useDialogFocus(dialogRef, { initialFocus: requireReason ? reasonRef : cancelRef });
 
   const rejectReason = (message: string) => {
     setReasonError(message);
@@ -130,6 +124,7 @@ export function ConfirmDialog({
       </p>
       <div className="dialog__actions">
         <button
+          ref={cancelRef}
           type="button"
           className="button button--secondary"
           onClick={onClose}

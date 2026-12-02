@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useDocumentTitle } from './use-document-title';
+import { composeTitle, useRouteHeading, useRoutePageTitle } from './use-document-title';
 
 type RouteAnnouncerProps = {
   mainId: string;
@@ -8,8 +8,13 @@ type RouteAnnouncerProps = {
 
 export function RouteAnnouncer({ mainId }: RouteAnnouncerProps) {
   const location = useLocation();
-  const title = useDocumentTitle();
+  const title = useRoutePageTitle(location.pathname);
+  const heading = useRouteHeading(location.pathname);
   const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    document.title = composeTitle(title);
+  }, [title]);
 
   useEffect(() => {
     if (isFirstRender.current) {
@@ -21,7 +26,7 @@ export function RouteAnnouncer({ mainId }: RouteAnnouncerProps) {
 
   return (
     <p className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
-      {title}
+      {heading}
     </p>
   );
 }

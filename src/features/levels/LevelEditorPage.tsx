@@ -6,6 +6,8 @@ import { isImplemented } from '@/app/views';
 import { TermPicker } from '@/features/terms/TermPicker';
 import { unitKeys, type AdminUnit } from '@/features/units/api';
 import { useAdminResource } from '@/shared/api/queries';
+import { moveProps, reorderStartProps, useReorderFocus } from '@/shared/forms/use-reorder-focus';
+import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { useAdminMutation } from '@/shared/api/use-admin-mutation';
 import { useServerFormErrors } from '@/shared/forms/use-server-form-errors';
 import { useUnsavedChanges } from '@/shared/forms/use-unsaved-changes';
@@ -114,11 +116,16 @@ function Composition({ level, locked }: { level: AdminLevel; locked: boolean }) 
   const [order, setOrder] = useState<AdminActivity[]>([]);
   const version = query.data?.data.version ?? null;
 
+  const { message: reorderMessage, moved, entered, left } = useReorderFocus();
+
   const reorder = useAdminMutation<string[], AdminActivities>({
     request: (ids, { idempotencyKey }) =>
       reorderActivities(level.id, version ?? level.version, ids, idempotencyKey),
     invalidate: [levelKeys.activities(level.id), levelKeys.detail(level.id)],
-    onSuccess: () => setReordering(false),
+    onSuccess: () => {
+      setReordering(false);
+      left('Orden guardado.');
+    },
   });
 
   const move = (index: number, delta: number) => {
@@ -129,10 +136,18 @@ function Composition({ level, locked }: { level: AdminLevel; locked: boolean }) 
     next[index] = other;
     next[index + delta] = current;
     setOrder(next);
+    moved(
+      current.id,
+      index + delta > index ? 'down' : 'up',
+      `Actividad ${current.posicion}`,
+      index + delta + 1,
+      order.length,
+    );
   };
 
   return (
     <section aria-labelledby="composicion-nivel" className="panel">
+      <StatusMessage message={reorderMessage} />
       <h2 id="composicion-nivel">Composición del borrador</h2>
       <ResourceState
         isPending={query.isPending}
@@ -178,6 +193,7 @@ function Composition({ level, locked }: { level: AdminLevel; locked: boolean }) 
                     onClick={() => {
                       reorder.reset();
                       setReordering(false);
+                      left('Reordenamiento cancelado.');
                     }}
                   >
                     Cancelar
@@ -188,9 +204,11 @@ function Composition({ level, locked }: { level: AdminLevel; locked: boolean }) 
                   type="button"
                   className="button button--secondary"
                   disabled={query.data.data.items.length < 2}
+                  {...reorderStartProps}
                   onClick={() => {
                     setOrder(query.data.data.items);
                     setReordering(true);
+                    entered();
                   }}
                 >
                   Reordenar actividades
@@ -238,6 +256,7 @@ function Composition({ level, locked }: { level: AdminLevel; locked: boolean }) 
                                   className="button button--secondary"
                                   disabled={index === 0}
                                   aria-label={`Subir actividad ${activity.posicion}`}
+                                  {...moveProps(activity.id, 'up')}
                                   onClick={() => move(index, -1)}
                                 >
                                   Subir
@@ -247,6 +266,7 @@ function Composition({ level, locked }: { level: AdminLevel; locked: boolean }) 
                                   className="button button--secondary"
                                   disabled={index === order.length - 1}
                                   aria-label={`Bajar actividad ${activity.posicion}`}
+                                  {...moveProps(activity.id, 'down')}
                                   onClick={() => move(index, 1)}
                                 >
                                   Bajar

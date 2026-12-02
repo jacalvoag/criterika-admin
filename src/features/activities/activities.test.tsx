@@ -170,6 +170,22 @@ describe('V08 editor de actividad (servidor simulado)', () => {
     expect(body!.criterio).toEqual({ tipo: 'PREGUNTAS', porcentajeMinimo: 80 });
   });
 
+  it('mueve el foco al agregar y quitar parejas', async () => {
+    mockServer.use(authenticatedRefresh(), ...levelHandlers());
+    const user = userEvent.setup();
+    renderApp([`/niveles/${levelId}/actividades/nueva`]);
+
+    await screen.findByLabelText('Carta A 1');
+    await user.click(screen.getByRole('button', { name: 'Agregar pareja' }));
+    await waitFor(() => expect(screen.getByLabelText('Carta A 3')).toHaveFocus());
+    expect(screen.getByText(/Pareja agregada\. Ahora hay 3\./)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Quitar pareja 3' }));
+    await waitFor(() => expect(screen.getByLabelText('Carta A 2')).toHaveFocus());
+    expect(screen.getByText(/Pareja 3 eliminada\. Quedan 2\./)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Quitar pareja 2' })).toBeDisabled();
+  });
+
   it('carga la actividad y guarda con If-Match de la actividad', async () => {
     let seen: { headers: Headers; body: Record<string, unknown> } | null = null;
     mockServer.use(

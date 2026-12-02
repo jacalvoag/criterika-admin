@@ -2,7 +2,6 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -11,6 +10,7 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
+import { useDialogFocus } from '@/shared/a11y/use-dialog-focus';
 import { describeError } from '@/shared/http/describe-error';
 import { useIntentKey } from '@/shared/http/idempotency';
 import { isApiError } from '@/shared/http/problem';
@@ -38,10 +38,8 @@ function ReauthDialog({ onConfirmed, onCancelled }: ReauthDialogProps) {
     defaultValues: { contrasena: '' },
   });
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (dialog && !dialog.open) dialog.showModal();
-  }, []);
+  const passwordRef = useRef<HTMLInputElement | null>(null);
+  useDialogFocus(dialogRef, { initialFocus: passwordRef });
 
   const mutation = useMutation({
     mutationFn: (values: ReauthForm) => confirmIdentity(values.contrasena, intent.current()),
@@ -56,6 +54,7 @@ function ReauthDialog({ onConfirmed, onCancelled }: ReauthDialogProps) {
     },
   });
 
+  const passwordField = form.register('contrasena');
   const rejected = isApiError(mutation.error) && mutation.error.status === 401;
   const error = mutation.error ? describeError(mutation.error) : null;
 
@@ -73,7 +72,9 @@ function ReauthDialog({ onConfirmed, onCancelled }: ReauthDialogProps) {
       <form
         noValidate
         onChange={() => intent.renew()}
-        onSubmit={form.handleSubmit((values) => mutation.mutate(values))}
+        onSubmit={form.handleSubmit((values) => {
+          if (!mutation.isPending) mutation.mutate(values);
+        })}
         aria-busy={mutation.isPending}
       >
         <h2 id="reauth-titulo">Confirma tu identidad</h2>
@@ -94,13 +95,20 @@ function ReauthDialog({ onConfirmed, onCancelled }: ReauthDialogProps) {
           type="password"
           autoComplete="current-password"
           error={form.formState.errors.contrasena?.message}
-          {...form.register('contrasena')}
+          {...passwordField}
+          ref={(element) => {
+            passwordField.ref(element);
+            passwordRef.current = element;
+          }}
         />
+        <p role="status" className="visually-hidden">
+          {mutation.isPending ? 'Confirmando la identidad…' : ''}
+        </p>
         <div className="dialog__actions">
           <button type="button" className="button button--secondary" onClick={onCancelled}>
             Cancelar
           </button>
-          <button type="submit" className="button" disabled={mutation.isPending}>
+          <button type="submit" className="button" aria-disabled={mutation.isPending}>
             {mutation.isPending ? 'Confirmando…' : 'Confirmar'}
           </button>
         </div>
@@ -112,13 +120,10 @@ function ReauthDialog({ onConfirmed, onCancelled }: ReauthDialogProps) {
 export function ReauthProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const resolver = useRef<((confirmed: boolean) => void) | null>(null);
-  const returnFocusTo = useRef<HTMLElement | null>(null);
 
   const requestReauth = useCallback(
     () =>
       new Promise<boolean>((resolve) => {
-        returnFocusTo.current =
-          document.activeElement instanceof HTMLElement ? document.activeElement : null;
         resolver.current = resolve;
         setOpen(true);
       }),
@@ -129,9 +134,6 @@ export function ReauthProvider({ children }: { children: ReactNode }) {
     setOpen(false);
     resolver.current?.(confirmed);
     resolver.current = null;
-    const target = returnFocusTo.current;
-    returnFocusTo.current = null;
-    queueMicrotask(() => target?.focus());
   }, []);
 
   const runWithReauth = useCallback(

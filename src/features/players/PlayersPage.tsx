@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { searchStatus, type SearchIntent } from '@/shared/a11y/search-status';
 import { useCursorList } from '@/shared/api/queries';
 import { formatInstant } from '@/shared/api/format';
 import { DataTable } from '@/shared/ui/DataTable';
+import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { LoadMore } from '@/shared/ui/LoadMore';
 import { PageHeader } from '@/shared/ui/PageHeader';
@@ -16,6 +18,7 @@ export function PlayersPage() {
   const [draft, setDraft] = useState('');
   const [draftStatus, setDraftStatus] = useState('');
   const [filters, setFilters] = useState({ q: '', estado: '' });
+  const [intent, setIntent] = useState<SearchIntent>(null);
   const list = useCursorList<PlayerSummary>(playerKeys.list, '/admin/players', {
     ...(filters.q ? { q: filters.q } : {}),
     ...(filters.estado ? { estado: filters.estado } : {}),
@@ -24,6 +27,7 @@ export function PlayersPage() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     setFilters({ q: draft.trim(), estado: draftStatus });
+    setIntent('search');
   };
 
   const filtered = filters.q !== '' || filters.estado !== '';
@@ -59,12 +63,22 @@ export function PlayersPage() {
               setDraft('');
               setDraftStatus('');
               setFilters({ q: '', estado: '' });
+              setIntent('clear');
             }}
           >
             Limpiar
           </button>
         ) : null}
       </form>
+      <StatusMessage
+        message={searchStatus({
+          intent,
+          isPending: list.isPending,
+          count: list.items.length,
+          hasMore: Boolean(list.hasNextPage),
+          noun: { singular: 'jugador', plural: 'jugadores' },
+        })}
+      />
       <ResourceState
         isPending={list.isPending}
         error={list.error}
@@ -108,6 +122,7 @@ export function PlayersPage() {
             <LoadMore
               hasMore={list.hasNextPage}
               isLoading={list.isFetchingNextPage}
+              count={list.items.length}
               onLoadMore={() => void list.fetchNextPage()}
             />
           </>

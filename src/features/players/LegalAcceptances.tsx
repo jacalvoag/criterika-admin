@@ -4,6 +4,7 @@ import { useAdminMutation } from '@/shared/api/use-admin-mutation';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
 import { DataTable } from '@/shared/ui/DataTable';
 import { Drawer } from '@/shared/ui/Drawer';
+import { LoadMore } from '@/shared/ui/LoadMore';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { ErrorNotice } from '@/shared/ui/ErrorNotice';
 import { Notice } from '@/shared/ui/Notice';
@@ -186,16 +187,13 @@ export function LegalAcceptances({ playerId }: { playerId: string }) {
             {access.description ? (
               <ErrorNotice error={access.description} onRetry={loadMore} />
             ) : null}
-            {history.nextCursor ? (
-              <button
-                type="button"
-                className="button button--secondary"
-                disabled={access.isPending}
-                onClick={loadMore}
-              >
-                {access.isPending ? 'Cargando…' : 'Cargar más aceptaciones'}
-              </button>
-            ) : null}
+            <LoadMore
+              hasMore={Boolean(history.nextCursor)}
+              isLoading={access.isPending}
+              label="Cargar más aceptaciones"
+              count={history.items.length}
+              onLoadMore={loadMore}
+            />
           </section>
           <button
             type="button"
