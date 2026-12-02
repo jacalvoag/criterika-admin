@@ -29,6 +29,19 @@ Limitaciones de este PR: `aria-invalid` no se aplica a los radios porque el rol 
 
 Pendiente de este grupo: comprobar con lector real que los anuncios no se duplican, el orden real de Tab en navegador y el comportamiento del foco con el diálogo nativo en distintos navegadores. El foco del panel de pestañas sin contenido interactivo no se modificó: se decidirá con la verificación manual.
 
+## PR 3: presentación, reflujo y objetivos
+
+Verificación en navegador real (Chrome, `npm run test:e2e`) contra la aplicación compilada con la API simulada de `e2e/mock-api.ts`; las 18 vistas de ruta se recorren en cada condición. No sustituye la verificación manual ni la integración con la API real.
+
+| Trabajo | Criterio | Cambio | Estado |
+| --- | --- | --- | --- |
+| 6 | 1.4.1 | Pestañas seleccionadas con barra inferior además del color; enlace de navegación actual con barra lateral; en modo de colores forzados se usan `Highlight` y subrayado. Las casillas bloqueadas del tablero llevan trama diagonal. Los atributos `aria-selected` y `aria-current` se conservan. | Implementado y probado en navegador |
+| 8 | 1.4.4, 1.4.10, 1.4.12 | Sin desplazamiento horizontal de la página ni contenido recortado a 320 px, 640 px, tablet vertical y horizontal, texto al 200 % y espaciado de texto (interlineado 1,5, letras 0,12 em, palabras 0,16 em, párrafos 2 em) en 320 px y escritorio. Cambios: `min-width: 0` en rejillas, controles al ancho del contenedor, `fieldset` y `.field` reducibles, `.cards` y `.shortcuts` con mínimo acotado al contenedor, listas de definición apiladas en pantallas estrechas, panel lateral reducible. Las tablas conservan su propio desplazamiento interno. | Implementado y probado en navegador |
+| 9 | 1.4.3, 1.4.11, 2.4.11 | Barrido con Tab (60 pasos) en las 18 vistas a 1280x720 y 320x640: ningún control enfocado queda cubierto por la barra superior fija ni por el panel adhesivo. Axe (reglas WCAG 2.0, 2.1 y 2.2 A y AA) sin violaciones en el estado inicial de las 18 vistas. | Implementado y probado en navegador; contraste de estados no iniciales pendiente (PR 5) |
+| 10 | 2.5.3, 2.5.8, 2.4.4 | Radios y casillas de 1,5 rem (24 px) sin encogerse; todos los controles interactivos de las 18 vistas miden al menos 24x24 px a 1280 y 320 px. Los botones «Ver detalle» de aceptaciones, sanciones y auditoría añaden contexto oculto después del texto visible. Las casillas del tablero conservan su etiqueta: la letra visible forma parte del nombre y las bloqueadas no tienen texto visible. | Implementado y probado en navegador |
+
+Limitaciones: el zoom del navegador no se emula con la ventana a 320 px; se verificó el equivalente en ancho de ventana (400 % desde 1280). El texto al 200 % se emula con `font-size`; la ampliación nativa del navegador queda en la verificación manual. Los estados con diálogo, pestañas y errores abiertos se auditan en el PR 5.
+
 ## Verificación manual pendiente
 
 Teclado completo, lector de pantalla (NVDA con navegador de escritorio), control por voz, zoom y espaciado: no ejecutados. Ningún criterio se da por cumplido por las pruebas con DOM simulado.
