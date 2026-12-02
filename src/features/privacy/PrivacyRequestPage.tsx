@@ -570,7 +570,7 @@ function ExecutionTab({ item, onReload }: { item: Request; onReload: () => void 
     const result = await executeRequest(item.id, item.version, reason, key);
     setFeedback(
       result.accepted
-        ? 'Ejecución aceptada. Los pasos pendientes se muestran abajo y avanzan fuera del panel.'
+        ? 'Ejecución aceptada. Los pasos pendientes aparecen en la lista «Pasos pendientes» y avanzan fuera del panel.'
         : 'Solicitud improcedente cerrada sin ejecución.',
     );
     return result;

@@ -62,6 +62,20 @@ Límites de tiempo inventariados:
 
 Dependencias abiertas y limitaciones: una operación para extender la sesión absoluta (o confirmar su duración) requiere cambio en el backend y no se simula. Al vencer la sesión se pierden los cambios no guardados de los formularios: el aviso previo es la única mitigación hoy. La revisión previa no se añadió al registro de mensajes al titular ni a la verificación de identidad; queda como decisión pendiente para el PR 5 junto con la matriz completa.
 
+## PR 5: cobertura, matriz y cierre
+
+La matriz completa de los 55 criterios está en [`14-matriz-wcag-22-aa.md`](14-matriz-wcag-22-aa.md). Este PR amplía la verificación en navegador a las 24 rutas de las 23 vistas (acceso, código, tablero, carta, evoluciones, sanciones, casos y mantenimiento incluidos) y a estados abiertos: errores de validación, diálogos, pestañas y revisión previa.
+
+| Cambio | Criterio | Estado |
+| --- | --- | --- |
+| Selector de archivos con objetivo de al menos 24 px y ancho contenido | 2.5.8, 1.4.10 | Implementado y probado en navegador |
+| El texto oculto de las tablas queda contenido en su contenedor desplazable (evitaba desplazamiento horizontal de la página) | 1.4.10 | Implementado y probado en navegador |
+| `scroll-padding` bajo la barra superior fija | 2.4.11 | Implementado y probado en navegador |
+| Se retira la referencia por posición «abajo» en la ejecución de privacidad | 1.3.3 | Implementado |
+| Pruebas del indicador de foco, del enlace de salto, de las pestañas con flechas y del retorno del foco en diálogos | 2.4.7, 2.4.1, 2.1.1, 2.4.3 | Implementado y probado en navegador |
+
+Cómo ejecutar la verificación en navegador: `npm run build`, luego `npm run test:e2e` con Chrome instalado (o `CHROME_PATH` con la ruta del ejecutable). El flujo de CI del repositorio no ejecuta estas pruebas: añadirlas requiere modificar el flujo de trabajo y queda como decisión pendiente.
+
 ## Verificación manual pendiente
 
 Teclado completo, lector de pantalla (NVDA con navegador de escritorio), control por voz, zoom y espaciado: no ejecutados. Ningún criterio se da por cumplido por las pruebas con DOM simulado.

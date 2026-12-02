@@ -7,6 +7,8 @@ import {
   legalDocumentFixture,
   levelFixture,
   playerFixture,
+  reviewCaseFixture,
+  sanctionFixture,
   privacyRequestFixture,
   termFixture,
   unitFixture,
@@ -35,6 +37,7 @@ export const ids = {
   level: uuid(3001),
   memoryActivity: uuid(4001),
   questionActivity: uuid(4002),
+  boardActivity: uuid(4003),
   term: uuid(2001),
   player: uuid(6001),
   request: uuid(9001),
@@ -72,6 +75,45 @@ const memoryActivity = activityFixture({
     ],
   } as never,
   criterio: { tipo: 'MEMORAMA', erroresPorPareja: 2 } as never,
+});
+
+const boardActivity = activityFixture({
+  id: ids.boardActivity,
+  nivelId: ids.level,
+  posicion: 3,
+  contenido: {
+    tipo: 'SOPA_LETRAS',
+    palabras: [
+      { id: uuid(91), texto: 'PRIVACIDAD' },
+      { id: uuid(92), texto: 'CONSENTIMIENTO' },
+    ],
+  } as never,
+  criterio: { tipo: 'SOPA_LETRAS' } as never,
+  generacion: {
+    id: uuid(95),
+    actividadId: ids.boardActivity,
+    tipo: 'SOPA_LETRAS',
+    filas: 6,
+    columnas: 14,
+    cuadricula: [
+      'PRIVACIDAD#AB',
+      'RC#XYZQWERTYU',
+      'OONSENTIMIENT',
+      'ST#ABCDEFGHIJ',
+      'KLMNOPQRSTUV#',
+      'WXYZABCDEFGHI',
+    ].map((row) => row.padEnd(14, 'Z')),
+    ubicaciones: [
+      {
+        palabraId: uuid(91),
+        textoNormalizado: 'PRIVACIDAD',
+        inicio: { fila: 0, columna: 0 },
+        orientacion: 'HORIZONTAL',
+      },
+    ],
+    aprobada: false,
+    generadaEn: '2026-11-30T12:00:00Z',
+  } as never,
 });
 
 const questionActivity = activityFixture({
@@ -162,6 +204,8 @@ export async function mockApi(page: Page) {
         return json(route, { items: [memoryActivity, questionActivity], version: 6 });
       case `/admin/activities/${ids.memoryActivity}`:
         return json(route, memoryActivity);
+      case `/admin/activities/${ids.boardActivity}`:
+        return json(route, boardActivity);
       case `/admin/activities/${ids.questionActivity}`:
         return json(route, questionActivity);
       case '/admin/terms':
@@ -195,6 +239,32 @@ export async function mockApi(page: Page) {
         });
       case `/admin/legal/documents/${ids.legal}`:
         return json(route, legalDocumentFixture({ id: ids.legal, version: LONG_TOKEN }));
+      case `/admin/cards/${ids.card}`:
+        return json(route, cardFixture({ id: ids.card, unidadId: ids.unit }));
+      case `/admin/players/${ids.player}/sanctions`:
+        return json(route, {
+          items: [sanctionFixture({ jugadorId: ids.player, motivo: LONG_NAME })],
+          nextCursor: null,
+        });
+      case '/admin/review-cases':
+        return json(route, { items: [reviewCaseFixture()], nextCursor: null });
+      case `/admin/review-cases/${reviewCaseFixture().id}`:
+        return json(route, reviewCaseFixture());
+      case '/admin/maintenance/status':
+        return json(route, {
+          tareas: [
+            ['INTENTOS', 'OK', 0, null],
+            ['DEPURACION', 'PENDIENTE', 4, null],
+            ['INCONSISTENCIAS', 'ERROR', 1, 'REVIEW_FAILED'],
+          ].map(([nombre, estado, pendientes, codigoError]) => ({
+            nombre,
+            estado,
+            pendientes,
+            codigoError,
+            ultimaEjecucionEn: '2026-11-30T05:00:00Z',
+            ultimoExitoEn: estado === 'ERROR' ? null : '2026-11-30T05:00:00Z',
+          })),
+        });
       case '/admin/audit-events':
         return json(route, {
           items: [auditEventFixture({ accion: LONG_TOKEN, recursoTipo: LONG_TOKEN })],
@@ -233,4 +303,11 @@ export const routes: { name: string; path: string; heading: RegExp }[] = [
   { name: 'documento-nuevo', path: '/documentos-legales/nuevo', heading: /./ },
   { name: 'documento', path: `/documentos-legales/${ids.legal}`, heading: /./ },
   { name: 'auditoria', path: '/auditoria', heading: /Auditor/ },
+  { name: 'tablero', path: `/actividades/${ids.boardActivity}/tablero`, heading: /./ },
+  { name: 'carta', path: `/unidades/${ids.unit}/carta`, heading: /./ },
+  { name: 'evoluciones', path: `/cartas/${ids.card}/evoluciones`, heading: /./ },
+  { name: 'sanciones', path: `/jugadores/${ids.player}/sanciones`, heading: /./ },
+  { name: 'casos', path: '/revision', heading: /./ },
+  { name: 'caso', path: `/revision/${uuid(8501)}`, heading: /./ },
+  { name: 'mantenimiento', path: '/mantenimiento', heading: /./ },
 ];
