@@ -40,4 +40,4 @@ No se añadió biblioteca de componentes ni de estado global: la sesión se reso
 - Todos los colores residen en `src/styles/tokens.css`, con nombres genéricos.
 - Shell con enlace para saltar al contenido, regiones `banner`, `nav` y `main`, foco en el contenido y anuncio del título tras cada navegación.
 - El menú se construye desde `viewRegistry` y solo muestra vistas con estado distinto de `PENDIENTE`. En P00 ninguna vista está implementada, por lo que no hay menú ni páginas vacías presentadas como vistas.
-- Pendiente de confirmar: recursos reales de marca de la aplicación móvil y su licencia. Los tokens actuales son neutros y no incluyen logotipo.
+- Pendiente de confirmar: versiones de mayor resolución del logotipo y el jaguar, propios del proyecto. El diseño visual sigue el Figma del panel.
