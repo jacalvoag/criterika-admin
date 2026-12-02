@@ -174,6 +174,10 @@ export function LegalAcceptances({ playerId }: { playerId: string }) {
                         onClick={() => setSelected(item)}
                       >
                         Ver detalle
+                        <span className="visually-hidden">
+                          {' '}
+                          de la aceptación del {instant(item.aceptadaEn)}
+                        </span>
                       </button>
                     ),
                   },

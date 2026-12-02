@@ -244,6 +244,10 @@ export function AuditPage() {
                       onClick={() => setSelected(event.id)}
                     >
                       Ver detalle
+                      <span className="visually-hidden">
+                        {' '}
+                        del evento {event.accion} del {formatInstant(event.ocurridoEn)}
+                      </span>
                     </button>
                   ),
                 },

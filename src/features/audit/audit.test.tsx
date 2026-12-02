@@ -26,7 +26,7 @@ describe('V22 auditoría (servidor simulado)', () => {
     expect(within(table).getByText('María Prueba')).toBeVisible();
     expect(screen.queryByText('Motivo registrado del evento')).toBeNull();
 
-    await user.click(within(table).getByRole('button', { name: 'Ver detalle' }));
+    await user.click(within(table).getByRole('button', { name: /^Ver detalle/ }));
     const drawer = await screen.findByRole('dialog', { name: 'Detalle del evento' });
     expect(await within(drawer).findByText('Motivo registrado del evento')).toBeVisible();
     expect(within(drawer).getByText('María Prueba')).toBeVisible();

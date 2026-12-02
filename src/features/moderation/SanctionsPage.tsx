@@ -279,6 +279,11 @@ export function SanctionsPage() {
                       onClick={() => setDetailId(sanction.id)}
                     >
                       Ver detalle
+                      <span className="visually-hidden">
+                        {' '}
+                        de la sanción de tipo {typeLabels[sanction.tipo]} iniciada el{' '}
+                        {formatInstant(sanction.inicio)}
+                      </span>
                     </button>
                   ),
                 },

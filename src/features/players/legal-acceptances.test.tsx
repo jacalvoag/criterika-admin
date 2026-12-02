@@ -114,7 +114,7 @@ describe('Aceptaciones legales del expediente (API simulada)', () => {
         .getAll()
         .every((m) => m.state.data === undefined),
     ).toBe(true);
-    await user.click(within(table).getByRole('button', { name: 'Ver detalle' }));
+    await user.click(within(table).getByRole('button', { name: /^Ver detalle/ }));
     const detail = screen.getByRole('dialog', { name: 'Detalle de aceptación legal' });
     expect(within(detail).getByText(/Descripción de la versión aceptada/)).toBeVisible();
     expect(within(detail).getByText('a'.repeat(64))).toBeVisible();
@@ -139,7 +139,7 @@ describe('Aceptaciones legales del expediente (API simulada)', () => {
       cursor: 'pagina-2',
     });
     expect(request.mock.calls[1]?.[2]).not.toBe(request.mock.calls[0]?.[2]);
-    expect(screen.getAllByRole('button', { name: 'Ver detalle' })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: /^Ver detalle/ })).toHaveLength(2);
     expect(screen.queryByRole('button', { name: 'Cargar más aceptaciones' })).toBeNull();
   });
 
