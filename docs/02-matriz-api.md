@@ -1,4 +1,4 @@
-# Matriz de integración: 83 operaciones administrativas
+# Matriz de integración: 84 operaciones administrativas
 
 Fuente: [OpenAPI v1.0.2 del backend](https://github.com/jacalvoag/criterika-backend/blob/b6bd8664bc9bf0d52ed5b084dec78ecabf5a3e85/docs/openapi/criterika_openapi_v1.yaml), commit `b6bd8664bc9bf0d52ed5b084dec78ecabf5a3e85`. Fecha de extracción: 30 de noviembre de 2026.
 
@@ -64,6 +64,7 @@ Esta matriz asigna trabajo: no afirma que estas operaciones ya estén integradas
 | GET | `/admin/players` | Buscar jugadores con datos mínimos | ADMIN_MANAGE | V14 |
 | GET | `/admin/players/{playerId}` | Consultar estado, economía y progreso del jugador | ADMIN_MANAGE | V15 |
 | POST | `/admin/players/{playerId}/personal-data-accesses` | Consultar datos personales con motivo auditado | ADMIN_MANAGE | V15 |
+| POST | `/admin/players/{playerId}/legal-acceptance-accesses` | Consultar evidencia de aceptaciones legales con motivo y acceso auditado | ADMIN_MANAGE; identidad reciente | V15 |
 | GET | `/admin/players/{playerId}/gem-movements` | Revisar movimientos de gemas de jugador | ADMIN_MANAGE | V15 |
 | POST | `/admin/players/{playerId}/gem-adjustments` | Corregir saldo de gemas con justificación | ADMIN_MANAGE | V15 |
 | POST | `/admin/players/{playerId}/xp-adjustments` | Corregir XP acumulada con justificación | ADMIN_MANAGE | V15 |
@@ -97,7 +98,7 @@ Esta matriz asigna trabajo: no afirma que estas operaciones ya estén integradas
 ## Operaciones transversales fuera del prefijo /admin
 
 - `POST /auth/reauthentications`: confirmar identidad de la sesión actual cuando se exige; el backend admite sesión administrativa. No confundir con verificar identidad del titular de un expediente.
-- `POST /privacy/email-confirmations`: flujo público del titular. Se documenta como dependencia, no como acción del administrador ni como una de las 83 operaciones.
+- `POST /privacy/email-confirmations`: flujo público del titular. Se documenta como dependencia, no como acción del administrador ni como una de las 84 operaciones.
 - `GET /health`: comprobación técnica; no reemplaza el estado de tareas de mantenimiento ni demuestra el funcionamiento de cada módulo.
 
 ## Uso del contrato
@@ -114,4 +115,4 @@ Una respuesta de eliminación o ejecución puede registrar una intención y deja
 
 Al implementar, registrar para cada operación componente consumidor, estado y prueba en el informe del módulo. Al cambiar el contrato, comparar las operaciones añadidas/eliminadas y revisar esta matriz antes de agregar rutas.
 
-Criterio de cierre: 83 operaciones con consumidor y evidencia, además de los flujos transversales necesarios para una sesión funcional. Un componente compartido cuenta como consumidor válido; una fila en esta tabla no cuenta como implementación.
+Criterio de cierre: 84 operaciones con consumidor y evidencia, además de los flujos transversales necesarios para una sesión funcional. Un componente compartido cuenta como consumidor válido; una fila en esta tabla no cuenta como implementación.

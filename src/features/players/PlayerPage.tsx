@@ -26,6 +26,7 @@ import {
   type GemMovement,
   type UserProfile,
 } from './api';
+import { LegalAcceptances } from './LegalAcceptances';
 import { AccountStatusBadge, accountStatusLabels } from './player-status';
 
 const movementLabels: Record<GemMovement['tipo'], string> = {
@@ -438,6 +439,11 @@ export function PlayerPage() {
                 id: 'datos',
                 label: 'Datos personales',
                 content: <PersonalData playerId={playerId} />,
+              },
+              {
+                id: 'aceptaciones',
+                label: 'Aceptaciones legales',
+                content: <LegalAcceptances key={playerId} playerId={playerId} />,
               },
               { id: 'ajustes', label: 'Ajustes', content: <Adjustments playerId={playerId} /> },
             ]}

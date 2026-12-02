@@ -80,3 +80,9 @@ No introducir una migración nueva solo por el panel. La confirmación durable d
 ## Nombre del administrador en auditoría
 
 El panel consume `administradorNombre` en listado y detalle de auditoría. Requiere la ampliación de `AuditEvent` del backend: nombre y apellidos actuales del autor identificado por `administradorId`; no es el usuario que consulta ni una captura histórica. Si el backend anterior omite el campo o el nombre no está disponible, conserva el identificador como respaldo. Los demás tipos de actor mantienen su etiqueta. Publicar primero el backend y después el panel; no requiere migración SQL.
+
+## Historial legal del jugador
+
+V15 añade la pestaña Aceptaciones legales después de Datos personales. Requiere `POST /admin/players/{playerId}/legal-acceptance-accesses` y los DTO `AdminLegalAcceptance`/`AdminLegalAcceptances`. Desplegar primero el backend. No requiere migración SQL. El historial solicita motivo e identidad reciente; cada página registra acceso. Muestra la evidencia original por fecha descendente y abre documentos por sus IDs históricos. Las IP depuradas se indican como tales; no se inventan IP, versiones, navegador o dispositivo. La vista no almacena los resultados en caché de consultas/mutaciones ni en almacenamiento del navegador y los descarta al desmontarse la pestaña.
+
+Verificación: pruebas locales con API simulada para presentación, paginación, errores, reautenticación, reintentos y limpieza; el backend tiene pruebas con PostgreSQL local desechable. La aceptación en navegador contra AWS sigue pendiente hasta desplegar ambos repositorios.

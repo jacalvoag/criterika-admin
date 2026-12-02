@@ -58,3 +58,21 @@ export async function correctProgress(
   });
   return response.data;
 }
+
+export type LegalAcceptance = Schema<'AdminLegalAcceptance'>;
+export type LegalAcceptancesPage = Schema<'AdminLegalAcceptances'>;
+export type LegalAcceptanceAccessInput = Schema<'LegalAcceptanceAccessInput'>;
+
+export async function requestLegalAcceptances(
+  playerId: string,
+  input: LegalAcceptanceAccessInput,
+  idempotencyKey: string,
+) {
+  const response = await apiRequest<LegalAcceptancesPage>({
+    path: `${playerPath(playerId)}/legal-acceptance-accesses`,
+    method: 'POST',
+    body: input,
+    idempotencyKey,
+  });
+  return response.data;
+}
