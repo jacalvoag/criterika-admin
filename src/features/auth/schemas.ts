@@ -52,8 +52,8 @@ export const credentialsFormSchema = z.object({
 export const codeFormSchema = z.object({
   codigo: z
     .string()
-    .trim()
-    .regex(/^[0-9]{6}$/, 'El código tiene seis dígitos.'),
+    .transform((value) => value.replace(/[\s-]/g, ''))
+    .pipe(z.string().regex(/^[0-9]{6}$/, 'El código tiene seis dígitos.')),
 });
 
 export const reauthFormSchema = z.object({

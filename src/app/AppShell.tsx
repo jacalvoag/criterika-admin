@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { SessionExpiryNotice } from '@/features/auth/SessionExpiryNotice';
 import { useSession, useSessionManager } from '@/features/auth/session-context';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
 import { buildNavItems, Shell } from '@/shared/ui/Shell';
@@ -25,6 +26,7 @@ export function AppShell() {
       <Shell
         navItems={authenticated ? navItems : []}
         identityName={authenticated ? session.identity?.nombre : null}
+        banner={authenticated ? <SessionExpiryNotice expiresAt={session.sessionExpiresAt} /> : null}
         actions={
           authenticated ? (
             <button

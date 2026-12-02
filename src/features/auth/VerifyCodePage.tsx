@@ -9,6 +9,7 @@ import { useIntentKey } from '@/shared/http/idempotency';
 import { isApiError } from '@/shared/http/problem';
 import { ErrorNotice } from '@/shared/ui/ErrorNotice';
 import { PageHeader } from '@/shared/ui/PageHeader';
+import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { TextField } from '@/shared/ui/TextField';
 import { resendChallenge, verifyChallenge } from './auth-api';
 import { codeFormSchema, type CodeForm } from './schemas';
@@ -88,6 +89,11 @@ function CodeEntry({
   const verifyError = verify.error ? describeError(verify.error) : null;
   const resendError = resend.error ? describeError(resend.error) : null;
   const expired = expiresIn === 0;
+  const expiryStatus = expired
+    ? 'El código venció. Solicita uno nuevo o vuelve a iniciar sesión.'
+    : expiresIn <= 60
+      ? 'Queda menos de un minuto para que venza el código.'
+      : '';
   const codeRegistration = form.register('codigo');
 
   return (
@@ -97,6 +103,7 @@ function CodeEntry({
         description="Escribe el código de seis dígitos que enviamos a tu correo."
       />
       {verifyError ? <ErrorNotice error={verifyError} /> : null}
+      <StatusMessage message={expiryStatus} />
       <form
         noValidate
         onChange={() => verifyIntent.renew()}
@@ -108,11 +115,11 @@ function CodeEntry({
           hint={
             expired
               ? 'El código venció. Solicita uno nuevo o vuelve a iniciar sesión.'
-              : `Vence en ${formatDuration(expiresIn)}. Tienes ${maxAttempts} intentos.`
+              : `Vence en ${formatDuration(expiresIn)}. Tienes ${maxAttempts} intentos. Puedes pegar el código.`
           }
           inputMode="numeric"
           autoComplete="one-time-code"
-          maxLength={6}
+          maxLength={14}
           error={form.formState.errors.codigo?.message}
           {...codeRegistration}
           ref={(element) => {
