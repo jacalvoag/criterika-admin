@@ -31,6 +31,10 @@ import {
   type AdminPrivacyRequest,
 } from './api';
 import {
+  EXTENSION_SERVER_FIELDS,
+  IDENTITY_SERVER_FIELDS,
+  MESSAGE_SERVER_FIELDS,
+  RESOLUTION_SERVER_FIELDS,
   extensionSchema,
   identitySchema,
   messageSchema,
@@ -193,11 +197,7 @@ function IdentityTab({ item, onReload }: { item: Request; onReload: () => void }
     (values, key) => registerIdentityCheck(item.id, item.version, toIdentityInput(values), key),
     () => form.reset(),
   );
-  const general = useServerFormErrors(form.setError, mutation.description, [
-    'resultado',
-    'motivo',
-    'evidenciasMediaIds',
-  ]);
+  const general = useServerFormErrors(form.setError, mutation.description, IDENTITY_SERVER_FIELDS);
   return (
     <section aria-labelledby="identidad" className="panel">
       <h2 id="identidad">Identidad y representación</h2>
@@ -246,7 +246,7 @@ function MessagesTab({ item, onReload }: { item: Request; onReload: () => void }
     (values, key) => sendPrivacyMessage(item.id, item.version, values.mensaje, key),
     () => form.reset(),
   );
-  const general = useServerFormErrors(form.setError, mutation.description, ['mensaje']);
+  const general = useServerFormErrors(form.setError, mutation.description, MESSAGE_SERVER_FIELDS);
   return (
     <section aria-labelledby="mensajes" className="panel">
       <h2 id="mensajes">Mensajes al titular</h2>
@@ -288,7 +288,7 @@ function ExtensionsTab({ item, onReload }: { item: Request; onReload: () => void
     (values, key) => registerExtension(item.id, item.version, toExtensionInput(values), key),
     () => form.reset(),
   );
-  const general = useServerFormErrors(form.setError, mutation.description, ['fase', 'motivo']);
+  const general = useServerFormErrors(form.setError, mutation.description, EXTENSION_SERVER_FIELDS);
   return (
     <section aria-labelledby="ampliaciones" className="panel">
       <h2 id="ampliaciones">Ampliaciones de plazo</h2>
@@ -335,15 +335,15 @@ function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void
   const mutation = useRequestMutation<ResolutionForm>(item, (values, key) =>
     resolveRequest(item.id, item.version, toResolutionInput(values), key),
   );
-  const general = useServerFormErrors(form.setError, mutation.description, [
-    'resultado',
-    'motivo',
-    'fundamento',
-    'finalidadesAfectadasIds',
-    'bloqueoHasta',
-    'datosConservados',
-  ]);
+  const general = useServerFormErrors(
+    form.setError,
+    mutation.description,
+    RESOLUTION_SERVER_FIELDS,
+  );
   const resolution = item.resolucion;
+  const correctionsMessage =
+    form.formState.errors.rectificaciones?.message ??
+    form.formState.errors.rectificaciones?.root?.message;
 
   if (resolution) {
     return (
@@ -407,13 +407,17 @@ function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void
           error={form.formState.errors.fundamento?.message}
           {...form.register('fundamento')}
         />
-        <fieldset className="fieldset">
+        <fieldset
+          className="fieldset"
+          aria-describedby={correctionsMessage ? 'rectificaciones-error' : undefined}
+        >
           <legend>Rectificaciones aprobadas</legend>
           {corrections.fields.map((field, index) => (
             <div key={field.id} className="row">
               <SelectField
                 label={`Campo de la rectificación ${index + 1}`}
                 options={fieldOptions}
+                error={form.formState.errors.rectificaciones?.[index]?.campo?.message}
                 {...form.register(`rectificaciones.${index}.campo`)}
               />
               <TextField
@@ -430,8 +434,10 @@ function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void
               </button>
             </div>
           ))}
-          {form.formState.errors.rectificaciones?.message ? (
-            <span className="field__error">{form.formState.errors.rectificaciones.message}</span>
+          {correctionsMessage ? (
+            <span id="rectificaciones-error" className="field__error">
+              {correctionsMessage}
+            </span>
           ) : null}
           <button
             type="button"

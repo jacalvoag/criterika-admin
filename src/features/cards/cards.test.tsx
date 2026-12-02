@@ -142,6 +142,10 @@ describe('V12 carta de unidad (servidor simulado)', () => {
     const input = await screen.findByLabelText('Seleccionar archivo para Imagen base');
     await user.upload(input, new File(['x'], 'doc.pdf', { type: 'application/pdf' }));
     expect(await screen.findByText('Usa una imagen PNG, JPEG o WebP.')).toBeVisible();
+    expect(input).toBeInvalid();
+    expect(input).toHaveAccessibleDescription(
+      /PNG, JPEG o WebP de hasta 5 MiB.*Usa una imagen PNG/,
+    );
     expect(screen.getByRole('button', { name: 'Subir Imagen base' })).toBeDisabled();
 
     await user.upload(input, pngFile('grande.png', 5 * 1024 * 1024 + 1));

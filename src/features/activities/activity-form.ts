@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { ServerFieldMap } from '@/shared/forms/server-paths';
 import type { Schema } from '@/api/types';
 
 export const ACTIVITY_TYPES = [
@@ -285,3 +286,65 @@ export function activityToForm(activity: {
   }
   return form;
 }
+
+const pairRules = (form: 'memorama' | 'relacionar'): ServerFieldMap => [
+  { server: 'contenido.parejas', form: `${form}.root` },
+  { server: 'contenido.parejas.*.izquierda', form: `${form}.*.izquierda` },
+  { server: 'contenido.parejas.*.derecha', form: `${form}.*.derecha` },
+];
+
+const wordRules: ServerFieldMap = [
+  { server: 'contenido.palabras', form: 'palabras.root' },
+  { server: 'contenido.palabras.*.palabra', form: 'palabras.*.palabra' },
+  { server: 'contenido.palabras.*.pista', form: 'palabras.*.pista' },
+  { server: 'contenido.tablero.filas', form: 'tablero.filas' },
+  { server: 'contenido.tablero.columnas', form: 'tablero.columnas' },
+];
+
+const buildServerMap = (tipo: ActivityType): ServerFieldMap => {
+  const common: ServerFieldMap = ['instrucciones'];
+  switch (tipo) {
+    case 'MEMORAMA':
+      return [
+        ...common,
+        ...pairRules('memorama'),
+        { server: 'criterio.erroresPorPareja', form: 'erroresPorPareja' },
+      ];
+    case 'RELACIONAR':
+      return [
+        ...common,
+        ...pairRules('relacionar'),
+        { server: 'criterio.erroresPermitidos', form: 'erroresPermitidos' },
+      ];
+    case 'PREGUNTAS':
+      return [
+        ...common,
+        { server: 'contenido.preguntas', form: 'preguntas.root' },
+        { server: 'contenido.preguntas.*.enunciado', form: 'preguntas.*.enunciado' },
+        { server: 'contenido.preguntas.*.explicacion', form: 'preguntas.*.explicacion' },
+        { server: 'contenido.preguntas.*.pista', form: 'preguntas.*.pista' },
+        { server: 'contenido.preguntas.*.opciones', form: 'preguntas.*.opciones.root' },
+        { server: 'contenido.preguntas.*.opciones.*.texto', form: 'preguntas.*.opciones.*.texto' },
+        { server: 'contenido.preguntas.*.opcionCorrectaId', form: 'preguntas.*.opcionCorrectaId' },
+        { server: 'criterio.porcentajeMinimo', form: 'porcentajeMinimo' },
+      ];
+    case 'SOPA_LETRAS':
+      return [...common, ...wordRules];
+    case 'CRUCIGRAMA':
+      return [
+        ...common,
+        ...wordRules,
+        { server: 'criterio.comprobacionesIncorrectasPermitidas', form: 'comprobaciones' },
+      ];
+  }
+};
+
+const SERVER_MAPS: Record<ActivityType, ServerFieldMap> = {
+  MEMORAMA: buildServerMap('MEMORAMA'),
+  RELACIONAR: buildServerMap('RELACIONAR'),
+  PREGUNTAS: buildServerMap('PREGUNTAS'),
+  SOPA_LETRAS: buildServerMap('SOPA_LETRAS'),
+  CRUCIGRAMA: buildServerMap('CRUCIGRAMA'),
+};
+
+export const activityServerMap = (tipo: ActivityType): ServerFieldMap => SERVER_MAPS[tipo];

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import {
   useFieldArray,
   type Control,
@@ -5,6 +6,7 @@ import {
   type UseFormRegister,
   type UseFormReturn,
 } from 'react-hook-form';
+import { joinIds } from '@/shared/ui/field-description';
 import { TextAreaField } from '@/shared/ui/TextAreaField';
 import { TextField } from '@/shared/ui/TextField';
 import {
@@ -20,6 +22,14 @@ type Form = UseFormReturn<ActivityForm>;
 function arrayMessage(errors: FieldErrors<ActivityForm>, name: keyof ActivityForm) {
   const entry = errors[name] as { message?: string; root?: { message?: string } } | undefined;
   return entry?.message ?? entry?.root?.message;
+}
+
+function GroupError({ id, message }: { id: string; message: string | undefined }) {
+  return message ? (
+    <p id={id} className="field__error">
+      {message}
+    </p>
+  ) : null;
 }
 
 function RemoveButton({
@@ -63,10 +73,11 @@ function PairFields({
   const { fields, append, remove } = useFieldArray({ control: form.control, name });
   const errors = form.formState.errors;
   const message = arrayMessage(errors, name);
+  const messageId = useId();
   return (
-    <fieldset className="panel">
+    <fieldset className="panel" aria-describedby={message ? messageId : undefined}>
       <legend>{legend}</legend>
-      {message ? <p className="field__error">{message}</p> : null}
+      <GroupError id={messageId} message={message} />
       {fields.map((field, index) => (
         <div key={field.id} className="stack">
           <TextField
@@ -102,10 +113,11 @@ function WordFields({ form, min, max }: { form: Form; min: number; max: number }
   const { fields, append, remove } = useFieldArray({ control: form.control, name: 'palabras' });
   const errors = form.formState.errors;
   const message = arrayMessage(errors, 'palabras');
+  const messageId = useId();
   return (
-    <fieldset className="panel">
+    <fieldset className="panel" aria-describedby={message ? messageId : undefined}>
       <legend>Palabras y pistas</legend>
-      {message ? <p className="field__error">{message}</p> : null}
+      <GroupError id={messageId} message={message} />
       {fields.map((field, index) => (
         <div key={field.id} className="stack">
           <TextField
@@ -182,12 +194,18 @@ function OptionFields({
   const questionErrors = errors.preguntas?.[questionIndex];
   const optionsMessage = questionErrors?.opciones as
     { message?: string; root?: { message?: string } } | undefined;
+  const groupMessage = optionsMessage?.message ?? optionsMessage?.root?.message;
+  const correctMessage = questionErrors?.opcionCorrectaId?.message;
+  const hintId = useId();
+  const groupErrorId = useId();
+  const correctErrorId = useId();
   return (
-    <fieldset>
+    <fieldset aria-describedby={joinIds(hintId, groupMessage && groupErrorId)}>
       <legend>Opciones de la pregunta {questionIndex + 1}</legend>
-      {(optionsMessage?.message ?? optionsMessage?.root?.message) ? (
-        <p className="field__error">{optionsMessage?.message ?? optionsMessage?.root?.message}</p>
-      ) : null}
+      <p id={hintId} className="field__hint">
+        De 2 a 6 opciones. Marca exactamente una como respuesta correcta.
+      </p>
+      <GroupError id={groupErrorId} message={groupMessage} />
       {fields.map((field, index) => (
         <div key={field.id} className="stack">
           <TextField
@@ -199,10 +217,13 @@ function OptionFields({
             <input
               type="radio"
               value={field.itemId}
-              aria-label={`Marcar opción ${index + 1} de la pregunta ${questionIndex + 1} como correcta`}
+              aria-describedby={correctMessage ? correctErrorId : undefined}
               {...register(`preguntas.${questionIndex}.opcionCorrectaId`)}
             />{' '}
             Respuesta correcta
+            <span className="visually-hidden">
+              : opción {index + 1} de la pregunta {questionIndex + 1}
+            </span>
           </label>
           <RemoveButton
             label={`Quitar opción ${index + 1} de la pregunta ${questionIndex + 1}`}
@@ -211,9 +232,7 @@ function OptionFields({
           />
         </div>
       ))}
-      {questionErrors?.opcionCorrectaId?.message ? (
-        <p className="field__error">{questionErrors.opcionCorrectaId.message}</p>
-      ) : null}
+      <GroupError id={correctErrorId} message={correctMessage} />
       <button
         type="button"
         className="button button--secondary"
@@ -230,8 +249,14 @@ function QuestionFields({ form }: { form: Form }) {
   const { fields, append, remove } = useFieldArray({ control: form.control, name: 'preguntas' });
   const errors = form.formState.errors;
   const message = arrayMessage(errors, 'preguntas');
+  const messageId = useId();
   return (
-    <div className="stack">
+    <div
+      className="stack"
+      role="group"
+      aria-label="Preguntas"
+      aria-describedby={message ? messageId : undefined}
+    >
       <TextField
         label="Porcentaje mínimo para aprobar"
         type="number"
@@ -239,7 +264,7 @@ function QuestionFields({ form }: { form: Form }) {
         error={errors.porcentajeMinimo?.message}
         {...form.register('porcentajeMinimo', { valueAsNumber: true })}
       />
-      {message ? <p className="field__error">{message}</p> : null}
+      <GroupError id={messageId} message={message} />
       {fields.map((field, index) => (
         <fieldset key={field.id} className="panel">
           <legend>Pregunta {index + 1}</legend>

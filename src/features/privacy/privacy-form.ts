@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { ServerFieldMap } from '@/shared/forms/server-paths';
 import type { IdentityCheckInput, PrivacyExtensionInput, PrivacyResolutionInput } from './api';
 
 const reason = z
@@ -136,3 +137,28 @@ export function toResolutionInput(values: ResolutionForm): PrivacyResolutionInpu
     datosConservados: splitLines(values.datosConservados),
   };
 }
+
+export const IDENTITY_SERVER_FIELDS: ServerFieldMap = [
+  'resultado',
+  'motivo',
+  { server: 'evidenciasMediaIds', form: 'evidencias' },
+  { server: 'evidenciasMediaIds.*', form: 'evidencias' },
+];
+
+export const MESSAGE_SERVER_FIELDS: ServerFieldMap = ['mensaje'];
+
+export const EXTENSION_SERVER_FIELDS: ServerFieldMap = ['fase', 'motivo'];
+
+export const RESOLUTION_SERVER_FIELDS: ServerFieldMap = [
+  'resultado',
+  'motivo',
+  'fundamento',
+  { server: 'finalidadesAfectadasIds', form: 'finalidades' },
+  { server: 'finalidadesAfectadasIds.*', form: 'finalidades' },
+  'bloqueoHasta',
+  'datosConservados',
+  { server: 'datosConservados.*', form: 'datosConservados' },
+  { server: 'rectificacionesAprobadas', form: 'rectificaciones.root' },
+  { server: 'rectificacionesAprobadas.*.campo', form: 'rectificaciones.*.campo' },
+  { server: 'rectificacionesAprobadas.*.valor', form: 'rectificaciones.*.valor' },
+];

@@ -1,4 +1,5 @@
 import { useId, type ComponentPropsWithRef } from 'react';
+import { joinIds } from './field-description';
 
 type SelectFieldProps = Omit<ComponentPropsWithRef<'select'>, 'id'> & {
   label: string;
@@ -7,11 +8,18 @@ type SelectFieldProps = Omit<ComponentPropsWithRef<'select'>, 'id'> & {
   options: readonly { value: string; label: string }[];
 };
 
-export function SelectField({ label, hint, error, options, ...selectProps }: SelectFieldProps) {
+export function SelectField({
+  label,
+  hint,
+  error,
+  options,
+  'aria-describedby': extraDescribedBy,
+  ...selectProps
+}: SelectFieldProps) {
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
-  const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ');
+  const describedBy = joinIds(hint && hintId, error && errorId, extraDescribedBy);
 
   return (
     <div className="field">
@@ -28,7 +36,7 @@ export function SelectField({ label, hint, error, options, ...selectProps }: Sel
         id={id}
         className="field__control"
         aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy || undefined}
+        aria-describedby={describedBy}
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
