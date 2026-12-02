@@ -24,6 +24,7 @@ type ShellProps = {
   navItems: readonly ShellNavItem[];
   identityName?: string | null;
   actions?: ReactNode;
+  banner?: ReactNode;
 };
 
 function initialsOf(name: string): string {
@@ -36,7 +37,7 @@ function initialsOf(name: string): string {
   return letters || 'A';
 }
 
-export function Shell({ navItems, identityName, actions }: ShellProps) {
+export function Shell({ navItems, identityName, actions, banner }: ShellProps) {
   const groups = navGroupOrder
     .map((group) => ({
       group,
@@ -103,6 +104,7 @@ export function Shell({ navItems, identityName, actions }: ShellProps) {
             <div className="shell__actions">{actions}</div>
           </header>
         ) : null}
+        {banner ? <div className="shell__banner">{banner}</div> : null}
         <main id={MAIN_ID} className="shell__main" tabIndex={-1}>
           <Outlet />
         </main>

@@ -239,7 +239,14 @@ describe('V17 casos de revisión (servidor simulado)', () => {
     renderApp([`/revision/${pending.id}`]);
 
     await user.type(await screen.findByLabelText('Motivo'), 'El saldo coincide al recalcular');
-    await user.click(screen.getByRole('button', { name: 'Registrar resolución' }));
+    await user.click(screen.getByRole('button', { name: 'Revisar resolución' }));
+    await user.click(
+      within(
+        await screen.findByRole('dialog', { name: 'Revisar la resolución del caso' }),
+      ).getByRole('button', {
+        name: 'Registrar resolución',
+      }),
+    );
 
     await waitFor(() => expect(seen).not.toBeNull());
     expect(seen!.ifMatch).toBe('"v3"');
@@ -265,7 +272,7 @@ describe('V17 casos de revisión (servidor simulado)', () => {
 
     await user.selectOptions(await screen.findByLabelText('Resultado'), 'CORREGIDO');
     await user.type(screen.getByLabelText('Motivo'), 'Se aplicó el ajuste correspondiente');
-    await user.click(screen.getByRole('button', { name: 'Registrar resolución' }));
+    await user.click(screen.getByRole('button', { name: 'Revisar resolución' }));
     expect(
       await screen.findByText(
         'Para marcar el caso como corregido indica al menos una corrección aplicada.',
@@ -273,7 +280,14 @@ describe('V17 casos de revisión (servidor simulado)', () => {
     ).toBeVisible();
 
     await user.type(screen.getByLabelText('Correcciones aplicadas'), `${uuid(40)}\n${uuid(41)}`);
-    await user.click(screen.getByRole('button', { name: 'Registrar resolución' }));
+    await user.click(screen.getByRole('button', { name: 'Revisar resolución' }));
+    await user.click(
+      within(
+        await screen.findByRole('dialog', { name: 'Revisar la resolución del caso' }),
+      ).getByRole('button', {
+        name: 'Registrar resolución',
+      }),
+    );
 
     await waitFor(() => expect(body).not.toBeNull());
     expect(body).toEqual({
@@ -295,7 +309,14 @@ describe('V17 casos de revisión (servidor simulado)', () => {
     renderApp([`/revision/${pending.id}`]);
 
     await user.type(await screen.findByLabelText('Motivo'), 'El saldo coincide al recalcular');
-    await user.click(screen.getByRole('button', { name: 'Registrar resolución' }));
+    await user.click(screen.getByRole('button', { name: 'Revisar resolución' }));
+    await user.click(
+      within(
+        await screen.findByRole('dialog', { name: 'Revisar la resolución del caso' }),
+      ).getByRole('button', {
+        name: 'Registrar resolución',
+      }),
+    );
 
     expect(await screen.findByText('El recurso cambió mientras lo editabas')).toBeVisible();
     expect(screen.getByLabelText('Motivo')).toHaveValue('El saldo coincide al recalcular');

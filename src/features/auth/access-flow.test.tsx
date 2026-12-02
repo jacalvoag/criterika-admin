@@ -203,6 +203,39 @@ describe('V02 código administrativo (servidor simulado)', () => {
     expect(services.challenges.getSnapshot()).toBeNull();
   });
 
+  it('acepta pegar el código con espacios o guiones y lo envía normalizado (3.3.8)', async () => {
+    const user = userEvent.setup();
+    await reachCodePage(user);
+    let body: unknown = null;
+    mockServer.use(
+      http.post(`${base}/admin/auth/challenges/${CHALLENGE_ID}/verify`, async ({ request }) => {
+        body = await request.json();
+        return HttpResponse.json(adminSession({ nombre: 'Ada Admin' }));
+      }),
+    );
+
+    const input = screen.getByLabelText('Código');
+    expect(input).toHaveAttribute('autocomplete', 'one-time-code');
+    await user.click(input);
+    await user.paste('123 456');
+    await user.click(screen.getByRole('button', { name: 'Verificar código' }));
+
+    expect(await screen.findByText('Sesión de Ada Admin')).toBeVisible();
+    expect(body).toEqual({ codigo: '123456' });
+  });
+
+  it('permite pegar la contraseña y la identifica para el gestor de contraseñas (3.3.8)', async () => {
+    mockServer.use(anonymousRefresh);
+    const user = userEvent.setup();
+    renderApp(['/ingresar']);
+    const password = await screen.findByLabelText('Contraseña');
+    expect(password).toHaveAttribute('autocomplete', 'current-password');
+    expect(screen.getByLabelText('Correo electrónico')).toHaveAttribute('autocomplete', 'username');
+    await user.click(password);
+    await user.paste('contrasena-larga-pegada');
+    expect(password).toHaveValue('contrasena-larga-pegada');
+  });
+
   it('mantiene deshabilitado el reenvío hasta la hora que fija el servidor', async () => {
     const user = userEvent.setup();
     await reachCodePage(user);

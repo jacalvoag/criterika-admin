@@ -291,6 +291,7 @@ function ExtensionsTab({ item, onReload }: { item: Request; onReload: () => void
     () => form.reset(),
   );
   const general = useServerFormErrors(form.setError, mutation.description, EXTENSION_SERVER_FIELDS);
+  const [reviewing, setReviewing] = useState<ExtensionForm | null>(null);
   return (
     <section aria-labelledby="ampliaciones" className="panel">
       <h2 id="ampliaciones">Ampliaciones de plazo</h2>
@@ -299,7 +300,7 @@ function ExtensionsTab({ item, onReload }: { item: Request; onReload: () => void
         fuera de plazo.
       </p>
       <Feedback mutation={mutation} onReload={onReload} general={general} />
-      <form noValidate onSubmit={form.handleSubmit((values) => mutation.mutate(values))}>
+      <form noValidate onSubmit={form.handleSubmit((values) => setReviewing(values))}>
         <SelectField
           label="Fase a ampliar"
           options={phaseOptions}
@@ -313,11 +314,71 @@ function ExtensionsTab({ item, onReload }: { item: Request; onReload: () => void
           {...form.register('motivo')}
         />
         <button type="submit" className="button" disabled={mutation.isPending}>
-          {mutation.isPending ? 'Registrando…' : 'Registrar ampliación'}
+          {mutation.isPending ? 'Registrando…' : 'Revisar ampliación'}
         </button>
       </form>
+      {reviewing ? (
+        <ConfirmDialog
+          title="Revisar la ampliación de plazo"
+          description="Solo se admite una ampliación por fase y se notifica al titular. Comprueba los datos antes de registrarla."
+          confirmLabel="Registrar ampliación"
+          summary={[
+            { label: 'Folio', value: item.folio },
+            {
+              label: 'Fase',
+              value: phaseOptions.find((option) => option.value === reviewing.fase)?.label ?? '',
+            },
+            { label: 'Motivo', value: reviewing.motivo.trim() },
+          ]}
+          onConfirm={() => mutation.mutateAsync(reviewing).catch(() => undefined)}
+          onClose={() => setReviewing(null)}
+        />
+      ) : null}
     </section>
   );
+}
+
+function resolutionSummary(folio: string, values: ResolutionForm) {
+  const purposes = values.finalidades
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const retained = values.datosConservados
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  return [
+    { label: 'Folio', value: folio },
+    {
+      label: 'Resultado',
+      value: resultOptions.find((option) => option.value === values.resultado)?.label ?? '',
+    },
+    { label: 'Motivo', value: values.motivo.trim() },
+    { label: 'Fundamento', value: values.fundamento.trim() },
+    {
+      label: 'Rectificaciones aprobadas',
+      value:
+        values.rectificaciones.length === 0
+          ? 'Ninguna'
+          : values.rectificaciones
+              .map(
+                (item) =>
+                  `${fieldOptions.find((option) => option.value === item.campo)?.label ?? item.campo}: ${item.valor.trim()}`,
+              )
+              .join('; '),
+    },
+    {
+      label: 'Finalidades afectadas',
+      value: purposes.length === 0 ? 'Ninguna' : purposes.join('; '),
+    },
+    {
+      label: 'Bloqueo hasta',
+      value: values.bloqueoHasta
+        ? formatInstant(new Date(values.bloqueoHasta).toISOString())
+        : 'Sin bloqueo',
+    },
+    { label: 'Datos conservados', value: retained.length === 0 ? 'Ninguno' : retained.join('; ') },
+  ];
 }
 
 function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void }) {
@@ -348,6 +409,7 @@ function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void
     RESOLUTION_SERVER_FIELDS,
   );
   const resolution = item.resolucion;
+  const [reviewing, setReviewing] = useState<ResolutionForm | null>(null);
   const correctionsMessage =
     form.formState.errors.rectificaciones?.message ??
     form.formState.errors.rectificaciones?.root?.message;
@@ -397,7 +459,7 @@ function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void
         Requiere confirmar tu identidad de nuevo. La resolución se notifica al titular.
       </p>
       <Feedback mutation={mutation} onReload={onReload} general={general} />
-      <form noValidate onSubmit={form.handleSubmit((values) => mutation.mutate(values))}>
+      <form noValidate onSubmit={form.handleSubmit((values) => setReviewing(values))}>
         <SelectField
           label="Resultado"
           options={resultOptions}
@@ -484,9 +546,19 @@ function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void
           {...form.register('datosConservados')}
         />
         <button type="submit" className="button" disabled={mutation.isPending}>
-          {mutation.isPending ? 'Registrando…' : 'Registrar resolución'}
+          {mutation.isPending ? 'Registrando…' : 'Revisar resolución'}
         </button>
       </form>
+      {reviewing ? (
+        <ConfirmDialog
+          title="Revisar la resolución"
+          description="La resolución se notifica al titular y no se puede editar después. Comprueba los datos antes de registrarla."
+          confirmLabel="Registrar resolución"
+          summary={resolutionSummary(item.folio, reviewing)}
+          onConfirm={() => mutation.mutateAsync(reviewing).catch(() => undefined)}
+          onClose={() => setReviewing(null)}
+        />
+      ) : null}
     </section>
   );
 }

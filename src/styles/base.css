@@ -370,8 +370,15 @@ a:hover {
   text-align: center;
 }
 
-.dialog--confirm .field {
+.dialog--confirm .field,
+.dialog__summary {
   text-align: left;
+}
+
+.dialog__summary {
+  margin-block: var(--space-4);
+  max-block-size: 40vh;
+  overflow-y: auto;
 }
 
 .dialog__actions {

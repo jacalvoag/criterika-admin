@@ -42,6 +42,26 @@ Verificación en navegador real (Chrome, `npm run test:e2e`) contra la aplicaci�
 
 Limitaciones: el zoom del navegador no se emula con la ventana a 320 px; se verificó el equivalente en ancho de ventana (400 % desde 1280). El texto al 200 % se emula con `font-size`; la ampliación nativa del navegador queda en la verificación manual. Los estados con diálogo, pestañas y errores abiertos se auditan en el PR 5.
 
+## PR 4: tiempos de sesión y prevención de errores
+
+| Trabajo | Criterio | Cambio | Estado |
+| --- | --- | --- | --- |
+| 12 | 2.2.1 | Inventario de límites de tiempo en la tabla siguiente. Se añade un aviso (`SessionExpiryNotice`) cuando faltan cinco minutos o menos para `sessionExpiresAt`: indica la hora de vencimiento y que se guarden los cambios. El aviso es una región de estado que no cambia cada segundo. No hay botón «Extender sesión»: el contrato actual no ofrece una operación que amplíe la sesión absoluta. En el código de verificación se anuncia una vez que queda menos de un minuto y una vez al vencer; la cuenta regresiva visible no es región viva. | Implementado y probado con mocks; extensión de sesión depende del backend |
+| 12 | 3.3.8 | Contraseña y código admiten pegar y autocompletar (`current-password`, `username`, `one-time-code`). El código se normaliza: acepta espacios y guiones al pegar (`123 456`, `123-456`) y envía solo los seis dígitos. No hay CAPTCHA ni pruebas de memoria, cálculo o reconocimiento. | Implementado y probado con mocks |
+| 13 | 3.3.4 | Las acciones con efecto legal o irreversible pasan por un paso de revisión antes de enviarse: resolución y ampliación de plazo de una solicitud de privacidad (folio, resultado, motivo, fundamento, rectificaciones, finalidades, bloqueo y datos conservados) y resolución de un caso de revisión. Cancelar conserva lo escrito en el formulario. Ya existían confirmaciones con motivo para ejecutar una resolución, levantar sanciones, retirar o eliminar contenido y cerrar sesión. | Implementado y probado con mocks |
+
+Límites de tiempo inventariados:
+
+| Límite | Origen | ¿Lo percibe el usuario? | Tratamiento |
+| --- | --- | --- | --- |
+| Acceso (`accessExpiresIn`, hasta 900 s) | Servidor | No: se renueva antes de vencer | Sin pérdida de trabajo; si falla la renovación se informa y se pide ingresar de nuevo |
+| Sesión absoluta (`sessionExpiresAt`) | Servidor | Sí, se muestra en Inicio y en el aviso previo | Aviso a cinco minutos; no se puede extender desde el panel. Si el servidor fija una sesión de más de 20 horas aplica la excepción de 2.2.1; el valor real no está en el contrato y debe confirmarse |
+| Código de verificación (`expiraEn`) | Servidor, por seguridad | Sí | Aviso a un minuto y al vencer; se puede pedir un código nuevo cuando termine la espera de reenvío (`reenvioDisponibleEn`) |
+| Espera de reenvío | Servidor | Sí | Informada en texto; el botón se habilita al cumplirse |
+| Vigencia de la reautenticación (`validaHasta`) | Servidor | Solo al exigirla | La acción pide la contraseña en un diálogo sin perder el formulario |
+
+Dependencias abiertas y limitaciones: una operación para extender la sesión absoluta (o confirmar su duración) requiere cambio en el backend y no se simula. Al vencer la sesión se pierden los cambios no guardados de los formularios: el aviso previo es la única mitigación hoy. La revisión previa no se añadió al registro de mensajes al titular ni a la verificación de identidad; queda como decisión pendiente para el PR 5 junto con la matriz completa.
+
 ## Verificación manual pendiente
 
 Teclado completo, lector de pantalla (NVDA con navegador de escritorio), control por voz, zoom y espaciado: no ejecutados. Ningún criterio se da por cumplido por las pruebas con DOM simulado.
