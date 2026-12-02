@@ -220,6 +220,7 @@ export function auditEventFixture(
   return {
     id: uuid(9601),
     administradorId: uuid(9602),
+    administradorNombre: 'María Prueba',
     actorTipo: 'ADMINISTRADOR',
     accion: 'UNIDAD_PUBLICADA',
     recursoTipo: 'unidad',

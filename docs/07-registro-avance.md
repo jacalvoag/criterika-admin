@@ -27,7 +27,7 @@ Estados según [04-aceptacion.md](04-aceptacion.md). Ningún estado implica el s
 | V19 | Expediente de privacidad | P10 | IMPLEMENTADA | feat/admin-privacidad | features/privacy/privacy.test.tsx | D01, D05 |
 | V20 | Documentos legales | P11 | IMPLEMENTADA | feat/admin-legal-auditoria | features/legal/legal.test.tsx | D01, D05 |
 | V21 | Editor/publicación legal | P11 | IMPLEMENTADA | feat/admin-legal-auditoria | features/legal/legal.test.tsx | D01, D05 |
-| V22 | Auditoría | P11 | IMPLEMENTADA | feat/admin-legal-auditoria | features/legal/legal.test.tsx | D01, D05 |
+| V22 | Auditoría | P11 | IMPLEMENTADA | feat/admin-legal-auditoria | features/legal/legal.test.tsx; features/audit/audit-actor.test.tsx (3 casos con consultas simuladas; audit.test.tsx bloqueada por sesión inicial también en la base) | D01, D05 |
 | V23 | Mantenimiento | P11 | IMPLEMENTADA | feat/admin-legal-auditoria | features/legal/legal.test.tsx | D01, D05 |
 
 ## Componentes transversales

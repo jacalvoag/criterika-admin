@@ -76,3 +76,7 @@ No convierte estas vistas nuevas en integradas. El informe del backend conserva 
 Pendientes de aceptación integral: cancelación completa en AWS, publicación legal operativa, exportación con binarios de titulares, comportamiento de navegador del nuevo panel y pruebas de instancias múltiples. La suite de restauración sigue pendiente de ejecución con pg_dump compatible; hay un fallo intermitente previo de consulta legal cuya causa no se investigó.
 
 No introducir una migración nueva solo por el panel. La confirmación durable de correo de A9 ya está implementada en la evidencia de su paso de ejecución; no debe deducirse del correo actual de la cuenta.
+
+## Nombre del administrador en auditoría
+
+El panel consume `administradorNombre` en listado y detalle de auditoría. Requiere la ampliación de `AuditEvent` del backend: nombre y apellidos actuales del autor identificado por `administradorId`; no es el usuario que consulta ni una captura histórica. Si el backend anterior omite el campo o el nombre no está disponible, conserva el identificador como respaldo. Los demás tipos de actor mantienen su etiqueta. Publicar primero el backend y después el panel; no requiere migración SQL.
