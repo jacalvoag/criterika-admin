@@ -51,7 +51,7 @@ No implementar una segunda API, conectarse desde el navegador a PostgreSQL ni tr
 - Español claro, navegación consistente, diseño de escritorio y tablet y objetivo de accesibilidad WCAG AA.
 - Loading, vacío, error, validación, permiso denegado, sesión vencida y conflicto deben estar resueltos.
 - HTML semántico, etiquetas visibles, teclado, foco y contraste. No comunicar estados solo con color.
-- Mantener la identidad visual de Criterika usando recursos reales del proyecto y sus licencias. No inventar un logo o fingir que existe un Figma del panel.
+- Mantener la identidad visual de Criterika siguiendo la estética del Figma del panel y usando los recursos propios del proyecto, incluido el jaguar. No inventar un logo.
 - Los mocks se permiten en pruebas y desarrollo claramente identificados; no cuentan como integración real.
 - Una ruta montada o una captura no demuestra una vista terminada.
 
