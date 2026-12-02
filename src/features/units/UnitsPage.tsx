@@ -151,82 +151,86 @@ export function UnitsPage() {
           </button>
         </div>
       ) : null}
-      <ResourceState
-        isPending={list.isPending}
-        error={list.error}
-        onRetry={() => void list.refetch()}
-        loadingLabel="Cargando unidades"
-      >
-        {rows.length === 0 ? (
-          <EmptyState title="Aún no hay unidades">
-            <p>Crea la primera unidad con el formulario inferior.</p>
-          </EmptyState>
-        ) : (
-          <DataTable
-            caption="Unidades"
-            rows={rows}
-            rowKey={(unit) => unit.id}
-            columns={[
-              { id: 'orden', header: 'Orden', cell: (unit) => unit.orden },
-              {
-                id: 'nombre',
-                header: 'Nombre',
-                cell: (unit) => <Link to={`/unidades/${unit.id}`}>{unit.nombre}</Link>,
-              },
-              {
-                id: 'estado',
-                header: 'Estado',
-                cell: (unit) => <UnitStatusBadge estado={unit.estado} />,
-              },
-              {
-                id: 'estructura',
-                header: 'Estructura',
-                cell: (unit) => (unit.estructuraFijada ? 'Fijada' : 'Editable'),
-              },
-              { id: 'niveles', header: 'Niveles', cell: (unit) => unit.nivelesIds.length },
-              ...(reordering
-                ? [
-                    {
-                      id: 'mover',
-                      header: 'Mover',
-                      cell: (unit: AdminUnit) => {
-                        const index = order.findIndex((candidate) => candidate.id === unit.id);
-                        return (
-                          <span className="toolbar">
-                            <button
-                              type="button"
-                              className="button button--secondary"
-                              disabled={unit.estructuraFijada || index === 0}
-                              aria-label={`Subir ${unit.nombre}`}
-                              onClick={() => move(index, -1)}
-                            >
-                              Subir
-                            </button>
-                            <button
-                              type="button"
-                              className="button button--secondary"
-                              disabled={unit.estructuraFijada || index === order.length - 1}
-                              aria-label={`Bajar ${unit.nombre}`}
-                              onClick={() => move(index, 1)}
-                            >
-                              Bajar
-                            </button>
-                          </span>
-                        );
-                      },
-                    },
-                  ]
-                : []),
-            ]}
-          />
-        )}
-        <LoadMore
-          hasMore={Boolean(list.hasNextPage)}
-          isLoading={list.isFetchingNextPage}
-          onLoadMore={() => void list.fetchNextPage()}
-        />
-      </ResourceState>
-      <CreateUnitForm onCreated={(unit) => void navigate(`/unidades/${unit.id}`)} />
+      <div className="split">
+        <div className="stack">
+          <ResourceState
+            isPending={list.isPending}
+            error={list.error}
+            onRetry={() => void list.refetch()}
+            loadingLabel="Cargando unidades"
+          >
+            {rows.length === 0 ? (
+              <EmptyState title="Aún no hay unidades">
+                <p>Crea la primera unidad con el formulario «Nueva unidad».</p>
+              </EmptyState>
+            ) : (
+              <DataTable
+                caption="Unidades"
+                rows={rows}
+                rowKey={(unit) => unit.id}
+                columns={[
+                  { id: 'orden', header: 'Orden', cell: (unit) => unit.orden },
+                  {
+                    id: 'nombre',
+                    header: 'Nombre',
+                    cell: (unit) => <Link to={`/unidades/${unit.id}`}>{unit.nombre}</Link>,
+                  },
+                  {
+                    id: 'estado',
+                    header: 'Estado',
+                    cell: (unit) => <UnitStatusBadge estado={unit.estado} />,
+                  },
+                  {
+                    id: 'estructura',
+                    header: 'Estructura',
+                    cell: (unit) => (unit.estructuraFijada ? 'Fijada' : 'Editable'),
+                  },
+                  { id: 'niveles', header: 'Niveles', cell: (unit) => unit.nivelesIds.length },
+                  ...(reordering
+                    ? [
+                        {
+                          id: 'mover',
+                          header: 'Mover',
+                          cell: (unit: AdminUnit) => {
+                            const index = order.findIndex((candidate) => candidate.id === unit.id);
+                            return (
+                              <span className="toolbar">
+                                <button
+                                  type="button"
+                                  className="button button--secondary"
+                                  disabled={unit.estructuraFijada || index === 0}
+                                  aria-label={`Subir ${unit.nombre}`}
+                                  onClick={() => move(index, -1)}
+                                >
+                                  Subir
+                                </button>
+                                <button
+                                  type="button"
+                                  className="button button--secondary"
+                                  disabled={unit.estructuraFijada || index === order.length - 1}
+                                  aria-label={`Bajar ${unit.nombre}`}
+                                  onClick={() => move(index, 1)}
+                                >
+                                  Bajar
+                                </button>
+                              </span>
+                            );
+                          },
+                        },
+                      ]
+                    : []),
+                ]}
+              />
+            )}
+            <LoadMore
+              hasMore={Boolean(list.hasNextPage)}
+              isLoading={list.isFetchingNextPage}
+              onLoadMore={() => void list.fetchNextPage()}
+            />
+          </ResourceState>
+        </div>
+        <CreateUnitForm onCreated={(unit) => void navigate(`/unidades/${unit.id}`)} />
+      </div>
     </div>
   );
 }
