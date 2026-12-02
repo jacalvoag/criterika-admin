@@ -4,6 +4,8 @@ import { useForm } from 'react-hook-form';
 import { Link, useParams } from 'react-router-dom';
 import { unitKeys, type AdminUnit } from '@/features/units/api';
 import { useAdminResource } from '@/shared/api/queries';
+import { moveProps, reorderStartProps, useReorderFocus } from '@/shared/forms/use-reorder-focus';
+import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { useAdminMutation } from '@/shared/api/use-admin-mutation';
 import { useServerFormErrors } from '@/shared/forms/use-server-form-errors';
 import { ConflictNotice } from '@/shared/ui/ConflictNotice';
@@ -75,11 +77,16 @@ function LevelsContent({ unit, levels }: { unit: AdminUnit; levels: AdminLevels 
   const [order, setOrder] = useState<AdminLevel[]>([]);
   const locked = unit.estructuraFijada;
 
+  const { message: reorderMessage, moved, entered, left } = useReorderFocus();
+
   const reorder = useAdminMutation<string[], AdminLevels>({
     request: (ids, { idempotencyKey }) =>
       reorderLevels(unit.id, levels.version, ids, idempotencyKey),
     invalidate: [levelKeys.byUnit(unit.id), unitKeys.detail(unit.id)],
-    onSuccess: () => setReordering(false),
+    onSuccess: () => {
+      setReordering(false);
+      left('Orden guardado.');
+    },
   });
 
   const move = (index: number, delta: number) => {
@@ -91,6 +98,7 @@ function LevelsContent({ unit, levels }: { unit: AdminUnit; levels: AdminLevels 
     next[index] = other;
     next[target] = current;
     setOrder(next);
+    moved(current.id, delta < 0 ? 'up' : 'down', current.nombre, target + 1, order.length);
   };
 
   const rows = reordering ? order : levels.items;
@@ -106,9 +114,11 @@ function LevelsContent({ unit, levels }: { unit: AdminUnit; levels: AdminLevels 
               type="button"
               className="button button--secondary"
               disabled={levels.items.length < 2}
+              {...reorderStartProps}
               onClick={() => {
                 setOrder(levels.items);
                 setReordering(true);
+                entered();
               }}
             >
               Reordenar
@@ -119,6 +129,7 @@ function LevelsContent({ unit, levels }: { unit: AdminUnit; levels: AdminLevels 
       <p>
         <Link to={`/unidades/${unit.id}`}>Volver a la unidad</Link>
       </p>
+      <StatusMessage message={reorderMessage} />
       {locked ? (
         <Notice tone="warning" title="Estructura fijada">
           La unidad ya fue utilizada: no se pueden agregar, quitar ni reordenar niveles.
@@ -130,6 +141,7 @@ function LevelsContent({ unit, levels }: { unit: AdminUnit; levels: AdminLevels 
             onReload={() => {
               reorder.reset();
               setReordering(false);
+              left('Reordenamiento cancelado.');
             }}
           />
         ) : (
@@ -154,6 +166,7 @@ function LevelsContent({ unit, levels }: { unit: AdminUnit; levels: AdminLevels 
                 onClick={() => {
                   reorder.reset();
                   setReordering(false);
+                  left('Reordenamiento cancelado.');
                 }}
               >
                 Cancelar
@@ -202,6 +215,7 @@ function LevelsContent({ unit, levels }: { unit: AdminUnit; levels: AdminLevels 
                                 className="button button--secondary"
                                 disabled={index === 0}
                                 aria-label={`Subir ${level.nombre}`}
+                                {...moveProps(level.id, 'up')}
                                 onClick={() => move(index, -1)}
                               >
                                 Subir
@@ -211,6 +225,7 @@ function LevelsContent({ unit, levels }: { unit: AdminUnit; levels: AdminLevels 
                                 className="button button--secondary"
                                 disabled={index === order.length - 1}
                                 aria-label={`Bajar ${level.nombre}`}
+                                {...moveProps(level.id, 'down')}
                                 onClick={() => move(index, 1)}
                               >
                                 Bajar

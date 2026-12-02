@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useFallbackPageTitle } from '@/shared/a11y/use-document-title';
 import { describeError } from '@/shared/http/describe-error';
 import { ErrorNotice } from './ErrorNotice';
 import { LoadingIndicator } from './LoadingIndicator';
@@ -18,9 +19,10 @@ export function ResourceState({
   children,
   loadingLabel,
 }: ResourceStateProps) {
+  const description = error ? describeError(error) : null;
+  useFallbackPageTitle(!isPending && description ? description.title : null);
   if (isPending) return <LoadingIndicator label={loadingLabel} />;
-  if (error) {
-    const description = describeError(error);
+  if (description) {
     return (
       <ErrorNotice
         error={{ ...description, retryable: description.retryable || onRetry !== undefined }}

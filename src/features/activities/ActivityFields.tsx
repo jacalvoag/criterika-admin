@@ -6,7 +6,9 @@ import {
   type UseFormRegister,
   type UseFormReturn,
 } from 'react-hook-form';
+import { useArrayFocus } from '@/shared/forms/use-array-focus';
 import { joinIds } from '@/shared/ui/field-description';
+import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { TextAreaField } from '@/shared/ui/TextAreaField';
 import { TextField } from '@/shared/ui/TextField';
 import {
@@ -71,15 +73,25 @@ function PairFields({
   legend: string;
 }) {
   const { fields, append, remove } = useFieldArray({ control: form.control, name });
+  const arrayFocus = useArrayFocus({
+    removed: (position, remaining) => `Pareja ${position} eliminada. Quedan ${remaining}.`,
+    added: (total) => `Pareja agregada. Ahora hay ${total}.`,
+  });
+  const { setListElement, setAddElement, message: statusText, removed, added } = arrayFocus;
   const errors = form.formState.errors;
   const message = arrayMessage(errors, name);
   const messageId = useId();
   return (
-    <fieldset className="panel" aria-describedby={message ? messageId : undefined}>
+    <fieldset
+      ref={setListElement}
+      className="panel"
+      aria-describedby={message ? messageId : undefined}
+    >
       <legend>{legend}</legend>
       <GroupError id={messageId} message={message} />
+      <StatusMessage message={statusText} />
       {fields.map((field, index) => (
-        <div key={field.id} className="stack">
+        <div key={field.id} className="stack" data-array-row>
           <TextField
             label={`${leftLabel} ${index + 1}`}
             error={errors[name]?.[index]?.izquierda?.message}
@@ -93,15 +105,22 @@ function PairFields({
           <RemoveButton
             label={`Quitar pareja ${index + 1}`}
             disabled={fields.length <= min}
-            onClick={() => remove(index)}
+            onClick={() => {
+              removed(index, fields.length - 1);
+              remove(index);
+            }}
           />
         </div>
       ))}
       <button
+        ref={setAddElement}
         type="button"
         className="button button--secondary"
         disabled={fields.length >= max}
-        onClick={() => append(emptyPair())}
+        onClick={() => {
+          added(fields.length + 1);
+          append(emptyPair());
+        }}
       >
         Agregar pareja
       </button>
@@ -111,15 +130,25 @@ function PairFields({
 
 function WordFields({ form, min, max }: { form: Form; min: number; max: number }) {
   const { fields, append, remove } = useFieldArray({ control: form.control, name: 'palabras' });
+  const arrayFocus = useArrayFocus({
+    removed: (position, remaining) => `Palabra ${position} eliminada. Quedan ${remaining}.`,
+    added: (total) => `Palabra agregada. Ahora hay ${total}.`,
+  });
+  const { setListElement, setAddElement, message: statusText, removed, added } = arrayFocus;
   const errors = form.formState.errors;
   const message = arrayMessage(errors, 'palabras');
   const messageId = useId();
   return (
-    <fieldset className="panel" aria-describedby={message ? messageId : undefined}>
+    <fieldset
+      ref={setListElement}
+      className="panel"
+      aria-describedby={message ? messageId : undefined}
+    >
       <legend>Palabras y pistas</legend>
       <GroupError id={messageId} message={message} />
+      <StatusMessage message={statusText} />
       {fields.map((field, index) => (
-        <div key={field.id} className="stack">
+        <div key={field.id} className="stack" data-array-row>
           <TextField
             label={`Palabra ${index + 1}`}
             error={errors.palabras?.[index]?.palabra?.message}
@@ -133,15 +162,22 @@ function WordFields({ form, min, max }: { form: Form; min: number; max: number }
           <RemoveButton
             label={`Quitar palabra ${index + 1}`}
             disabled={fields.length <= min}
-            onClick={() => remove(index)}
+            onClick={() => {
+              removed(index, fields.length - 1);
+              remove(index);
+            }}
           />
         </div>
       ))}
       <button
+        ref={setAddElement}
         type="button"
         className="button button--secondary"
         disabled={fields.length >= max}
-        onClick={() => append(emptyWord())}
+        onClick={() => {
+          added(fields.length + 1);
+          append(emptyWord());
+        }}
       >
         Agregar palabra
       </button>
@@ -191,6 +227,12 @@ function OptionFields({
     control,
     name: `preguntas.${questionIndex}.opciones`,
   });
+  const arrayFocus = useArrayFocus({
+    removed: (position, remaining) =>
+      `Opción ${position} de la pregunta ${questionIndex + 1} eliminada. Quedan ${remaining}.`,
+    added: (total) => `Opción agregada a la pregunta ${questionIndex + 1}. Ahora hay ${total}.`,
+  });
+  const { setListElement, setAddElement, message: statusText, removed, added } = arrayFocus;
   const questionErrors = errors.preguntas?.[questionIndex];
   const optionsMessage = questionErrors?.opciones as
     { message?: string; root?: { message?: string } } | undefined;
@@ -200,14 +242,15 @@ function OptionFields({
   const groupErrorId = useId();
   const correctErrorId = useId();
   return (
-    <fieldset aria-describedby={joinIds(hintId, groupMessage && groupErrorId)}>
+    <fieldset ref={setListElement} aria-describedby={joinIds(hintId, groupMessage && groupErrorId)}>
       <legend>Opciones de la pregunta {questionIndex + 1}</legend>
       <p id={hintId} className="field__hint">
         De 2 a 6 opciones. Marca exactamente una como respuesta correcta.
       </p>
       <GroupError id={groupErrorId} message={groupMessage} />
+      <StatusMessage message={statusText} />
       {fields.map((field, index) => (
-        <div key={field.id} className="stack">
+        <div key={field.id} className="stack" data-array-row>
           <TextField
             label={`Opción ${index + 1} de la pregunta ${questionIndex + 1}`}
             error={questionErrors?.opciones?.[index]?.texto?.message}
@@ -228,16 +271,23 @@ function OptionFields({
           <RemoveButton
             label={`Quitar opción ${index + 1} de la pregunta ${questionIndex + 1}`}
             disabled={fields.length <= 2}
-            onClick={() => remove(index)}
+            onClick={() => {
+              removed(index, fields.length - 1);
+              remove(index);
+            }}
           />
         </div>
       ))}
       <GroupError id={correctErrorId} message={correctMessage} />
       <button
+        ref={setAddElement}
         type="button"
         className="button button--secondary"
         disabled={fields.length >= 6}
-        onClick={() => append(emptyOption())}
+        onClick={() => {
+          added(fields.length + 1);
+          append(emptyOption());
+        }}
       >
         Agregar opción a la pregunta {questionIndex + 1}
       </button>
@@ -247,11 +297,17 @@ function OptionFields({
 
 function QuestionFields({ form }: { form: Form }) {
   const { fields, append, remove } = useFieldArray({ control: form.control, name: 'preguntas' });
+  const arrayFocus = useArrayFocus({
+    removed: (position, remaining) => `Pregunta ${position} eliminada. Quedan ${remaining}.`,
+    added: (total) => `Pregunta agregada. Ahora hay ${total}.`,
+  });
+  const { setListElement, setAddElement, message: statusText, removed, added } = arrayFocus;
   const errors = form.formState.errors;
   const message = arrayMessage(errors, 'preguntas');
   const messageId = useId();
   return (
     <div
+      ref={setListElement}
       className="stack"
       role="group"
       aria-label="Preguntas"
@@ -265,8 +321,9 @@ function QuestionFields({ form }: { form: Form }) {
         {...form.register('porcentajeMinimo', { valueAsNumber: true })}
       />
       <GroupError id={messageId} message={message} />
+      <StatusMessage message={statusText} />
       {fields.map((field, index) => (
-        <fieldset key={field.id} className="panel">
+        <fieldset key={field.id} className="panel" data-array-row>
           <legend>Pregunta {index + 1}</legend>
           <TextAreaField
             label={`Enunciado ${index + 1}`}
@@ -292,15 +349,22 @@ function QuestionFields({ form }: { form: Form }) {
           <RemoveButton
             label={`Quitar pregunta ${index + 1}`}
             disabled={fields.length <= 1}
-            onClick={() => remove(index)}
+            onClick={() => {
+              removed(index, fields.length - 1);
+              remove(index);
+            }}
           />
         </fieldset>
       ))}
       <button
+        ref={setAddElement}
         type="button"
         className="button button--secondary"
         disabled={fields.length >= 30}
-        onClick={() => append(emptyQuestion())}
+        onClick={() => {
+          added(fields.length + 1);
+          append(emptyQuestion());
+        }}
       >
         Agregar pregunta
       </button>

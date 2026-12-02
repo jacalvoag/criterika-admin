@@ -5,6 +5,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { formatInstant } from '@/shared/api/format';
 import { useAdminResource } from '@/shared/api/queries';
 import { useAdminMutation } from '@/shared/api/use-admin-mutation';
+import { useArrayFocus } from '@/shared/forms/use-array-focus';
+import { StatusMessage } from '@/shared/ui/StatusMessage';
 import type { ServerFieldMap } from '@/shared/forms/server-paths';
 import { useServerFormErrors } from '@/shared/forms/use-server-form-errors';
 import { useUnsavedChanges } from '@/shared/forms/use-unsaved-changes';
@@ -59,6 +61,11 @@ const changeOptions = (Object.keys(changeLabels) as LegalDocument['tipoCambio'][
 
 function LegalFields({ form }: { form: UseFormReturn<LegalForm> }) {
   const purposes = useFieldArray({ control: form.control, name: 'finalidades', keyName: 'key' });
+  const arrayFocus = useArrayFocus({
+    removed: (position, remaining) => `Finalidad ${position} eliminada. Quedan ${remaining}.`,
+    added: (total) => `Finalidad agregada. Ahora hay ${total}.`,
+  });
+  const { setListElement, setAddElement, message: statusText, removed, added } = arrayFocus;
   const content = useWatch({ control: form.control, name: 'contenidoMarkdown' });
   const change = useWatch({ control: form.control, name: 'tipoCambio' });
   const errors = form.formState.errors;
@@ -97,6 +104,7 @@ function LegalFields({ form }: { form: UseFormReturn<LegalForm> }) {
         {...form.register('contenidoMarkdown')}
       />
       <fieldset
+        ref={setListElement}
         className="fieldset"
         aria-describedby={
           (errors.finalidades?.message ?? errors.finalidades?.root?.message)
@@ -109,8 +117,9 @@ function LegalFields({ form }: { form: UseFormReturn<LegalForm> }) {
           Solo finalidades necesarias para operar la aplicación; no se admiten fines publicitarios
           ni tratamientos secundarios.
         </p>
+        <StatusMessage message={statusText} />
         {purposes.fields.map((field, index) => (
-          <div key={field.key} className="row">
+          <div key={field.key} className="row" data-array-row>
             <TextField
               label={`Identificador de la finalidad ${index + 1}`}
               error={errors.finalidades?.[index]?.purposeId?.message}
@@ -124,7 +133,10 @@ function LegalFields({ form }: { form: UseFormReturn<LegalForm> }) {
             <button
               type="button"
               className="button button--secondary"
-              onClick={() => purposes.remove(index)}
+              onClick={() => {
+                removed(index, purposes.fields.length - 1);
+                purposes.remove(index);
+              }}
             >
               Quitar finalidad {index + 1}
             </button>
@@ -136,10 +148,14 @@ function LegalFields({ form }: { form: UseFormReturn<LegalForm> }) {
           </span>
         ) : null}
         <button
+          ref={setAddElement}
           type="button"
           className="button button--secondary"
           disabled={purposes.fields.length >= 30}
-          onClick={() => purposes.append({ purposeId: '', descripcion: '' })}
+          onClick={() => {
+            added(purposes.fields.length + 1);
+            purposes.append({ purposeId: '', descripcion: '' });
+          }}
         >
           Agregar finalidad
         </button>

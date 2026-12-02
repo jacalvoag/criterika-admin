@@ -1,5 +1,7 @@
 import { useId, useState, type FormEvent } from 'react';
+import { searchStatus, type SearchIntent } from '@/shared/a11y/search-status';
 import { useCursorList } from '@/shared/api/queries';
+import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { joinIds } from '@/shared/ui/field-description';
 import { ErrorNotice } from '@/shared/ui/ErrorNotice';
 import { LoadMore } from '@/shared/ui/LoadMore';
@@ -21,15 +23,17 @@ export function TermPicker({ legend, selected, onChange, max = 100, error }: Ter
   const errorId = useId();
   const [draft, setDraft] = useState('');
   const [search, setSearch] = useState('');
+  const [intent, setIntent] = useState<SearchIntent>(null);
   const query = search.trim();
   const list = useCursorList<AdminTerm>(termKeys.list, '/admin/terms', {
     limit: 100,
     ...(query ? { q: query } : {}),
   });
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
+  const submit = (event?: FormEvent) => {
+    event?.preventDefault();
     setSearch(draft);
+    setIntent('search');
   };
 
   const toggle = (id: string) => {
@@ -42,7 +46,7 @@ export function TermPicker({ legend, selected, onChange, max = 100, error }: Ter
   return (
     <fieldset className="field" aria-describedby={joinIds(countId, error && errorId)}>
       <legend className="field__label">{legend}</legend>
-      <p id={countId} className="field__hint">
+      <p id={countId} role="status" className="field__hint">
         {selected.length} de {max} términos seleccionados.
       </p>
       <div role="search" className="toolbar">
@@ -59,10 +63,19 @@ export function TermPicker({ legend, selected, onChange, max = 100, error }: Ter
             }
           }}
         />
-        <button type="button" className="button button--secondary" onClick={() => setSearch(draft)}>
+        <button type="button" className="button button--secondary" onClick={() => submit()}>
           Buscar
         </button>
       </div>
+      <StatusMessage
+        message={searchStatus({
+          intent,
+          isPending: list.isPending,
+          count: list.items.length,
+          hasMore: Boolean(list.hasNextPage),
+          noun: { singular: 'término', plural: 'términos' },
+        })}
+      />
       {list.error ? <ErrorNotice error={describeError(list.error)} /> : null}
       {list.isPending ? <p role="status">Cargando términos…</p> : null}
       <ul className="checklist">
@@ -91,6 +104,7 @@ export function TermPicker({ legend, selected, onChange, max = 100, error }: Ter
       <LoadMore
         hasMore={list.hasNextPage}
         isLoading={list.isFetchingNextPage}
+        count={list.items.length}
         onLoadMore={() => void list.fetchNextPage()}
       />
       {error ? (

@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useId, useRef, type ReactNode } from 'react';
+import { useDialogFocus } from '@/shared/a11y/use-dialog-focus';
 
 type DrawerProps = {
   title: string;
@@ -8,17 +9,10 @@ type DrawerProps = {
 
 export function Drawer({ title, onClose, children }: DrawerProps) {
   const ref = useRef<HTMLDialogElement | null>(null);
-  const returnFocus = useRef<HTMLElement | null>(
-    document.activeElement instanceof HTMLElement ? document.activeElement : null,
-  );
+  const closeRef = useRef<HTMLButtonElement | null>(null);
   const titleId = useId();
 
-  useEffect(() => {
-    const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
-    const target = returnFocus.current;
-    return () => target?.focus();
-  }, []);
+  useDialogFocus(ref, { initialFocus: closeRef });
 
   return (
     <dialog
@@ -32,7 +26,7 @@ export function Drawer({ title, onClose, children }: DrawerProps) {
     >
       <div className="drawer__header">
         <h2 id={titleId}>{title}</h2>
-        <button type="button" className="button button--secondary" onClick={onClose}>
+        <button ref={closeRef} type="button" className="button button--secondary" onClick={onClose}>
           Cerrar
         </button>
       </div>

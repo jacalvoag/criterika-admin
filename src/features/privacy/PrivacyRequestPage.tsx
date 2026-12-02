@@ -7,6 +7,8 @@ import { useReauth } from '@/features/auth/reauth';
 import { useAdminResource } from '@/shared/api/queries';
 import { useAdminMutation } from '@/shared/api/use-admin-mutation';
 import { formatInstant } from '@/shared/api/format';
+import { useArrayFocus } from '@/shared/forms/use-array-focus';
+import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { useServerFormErrors } from '@/shared/forms/use-server-form-errors';
 import { describeError } from '@/shared/http/describe-error';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
@@ -332,6 +334,11 @@ function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void
     },
   });
   const corrections = useFieldArray({ control: form.control, name: 'rectificaciones' });
+  const arrayFocus = useArrayFocus({
+    removed: (position, remaining) => `Rectificación ${position} eliminada. Quedan ${remaining}.`,
+    added: (total) => `Rectificación agregada. Ahora hay ${total}.`,
+  });
+  const { setListElement, setAddElement, message: statusText, removed, added } = arrayFocus;
   const mutation = useRequestMutation<ResolutionForm>(item, (values, key) =>
     resolveRequest(item.id, item.version, toResolutionInput(values), key),
   );
@@ -408,12 +415,14 @@ function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void
           {...form.register('fundamento')}
         />
         <fieldset
+          ref={setListElement}
           className="fieldset"
           aria-describedby={correctionsMessage ? 'rectificaciones-error' : undefined}
         >
           <legend>Rectificaciones aprobadas</legend>
+          <StatusMessage message={statusText} />
           {corrections.fields.map((field, index) => (
-            <div key={field.id} className="row">
+            <div key={field.id} className="row" data-array-row>
               <SelectField
                 label={`Campo de la rectificación ${index + 1}`}
                 options={fieldOptions}
@@ -428,7 +437,10 @@ function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void
               <button
                 type="button"
                 className="button button--secondary"
-                onClick={() => corrections.remove(index)}
+                onClick={() => {
+                  removed(index, corrections.fields.length - 1);
+                  corrections.remove(index);
+                }}
               >
                 Quitar rectificación {index + 1}
               </button>
@@ -440,10 +452,14 @@ function ResolutionTab({ item, onReload }: { item: Request; onReload: () => void
             </span>
           ) : null}
           <button
+            ref={setAddElement}
             type="button"
             className="button button--secondary"
             disabled={corrections.fields.length >= 4}
-            onClick={() => corrections.append({ campo: 'NOMBRE', valor: '' })}
+            onClick={() => {
+              added(corrections.fields.length + 1);
+              corrections.append({ campo: 'NOMBRE', valor: '' });
+            }}
           >
             Agregar rectificación
           </button>

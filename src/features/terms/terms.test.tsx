@@ -56,6 +56,30 @@ describe('V10 diccionario (servidor simulado)', () => {
     expect(screen.queryByRole('link', { name: 'Privacidad' })).toBeNull();
   });
 
+  it('anuncia el resultado de la búsqueda sin mover el foco', async () => {
+    mockServer.use(
+      authenticatedRefresh(),
+      http.get(`${base}/admin/terms`, ({ request }) => {
+        const q = new URL(request.url).searchParams.get('q');
+        return HttpResponse.json({ items: q ? [] : [termA, termB], nextCursor: null });
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp(['/diccionario']);
+
+    await screen.findByRole('table', { name: 'Términos' });
+    await user.type(screen.getByLabelText('Buscar término'), 'zzz');
+    await user.click(screen.getByRole('button', { name: 'Buscar' }));
+
+    expect(
+      await screen.findByText(/No hay términos que coincidan con la búsqueda/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Buscar' })).toHaveFocus();
+
+    await user.click(screen.getByRole('button', { name: 'Limpiar' }));
+    expect(await screen.findByText(/Filtros limpiados\. 2 términos cargados/)).toBeInTheDocument();
+  });
+
   it('muestra vacío sin resultados', async () => {
     mockServer.use(
       authenticatedRefresh(),
