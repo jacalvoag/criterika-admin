@@ -6,6 +6,7 @@ import { useAdminResource } from '@/shared/api/queries';
 import { useAdminMutation } from '@/shared/api/use-admin-mutation';
 import { formatInstant } from '@/shared/api/format';
 import { useServerFormErrors } from '@/shared/forms/use-server-form-errors';
+import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
 import { ConflictNotice } from '@/shared/ui/ConflictNotice';
 import { ErrorNotice } from '@/shared/ui/ErrorNotice';
 import { Notice } from '@/shared/ui/Notice';
@@ -26,6 +27,7 @@ const RESOLUTION_FIELDS = ['resultado', 'motivo'];
 
 function ResolutionFormView({ item, onReload }: { item: ReviewCase; onReload: () => void }) {
   const [confirmed, setConfirmed] = useState(false);
+  const [reviewing, setReviewing] = useState<ResolutionForm | null>(null);
   const form = useForm<ResolutionForm>({
     resolver: zodResolver(resolutionSchema),
     defaultValues: { resultado: 'DESCARTADO', motivo: '', correcciones: '' },
@@ -64,7 +66,7 @@ function ResolutionFormView({ item, onReload }: { item: ReviewCase; onReload: ()
       ) : general ? (
         <ErrorNotice error={general} />
       ) : null}
-      <form noValidate onSubmit={form.handleSubmit((values) => mutation.mutate(values))}>
+      <form noValidate onSubmit={form.handleSubmit((values) => setReviewing(values))}>
         <SelectField
           label="Resultado"
           options={resultOptions}
@@ -84,9 +86,33 @@ function ResolutionFormView({ item, onReload }: { item: ReviewCase; onReload: ()
           {...form.register('correcciones')}
         />
         <button type="submit" className="button" disabled={mutation.isPending || confirmed}>
-          {mutation.isPending ? 'Registrando…' : 'Registrar resolución'}
+          {mutation.isPending ? 'Registrando…' : 'Revisar resolución'}
         </button>
       </form>
+      {reviewing ? (
+        <ConfirmDialog
+          title="Revisar la resolución del caso"
+          description="El caso quedará resuelto y la decisión no se puede editar después. Comprueba los datos antes de registrarla."
+          confirmLabel="Registrar resolución"
+          summary={[
+            {
+              label: 'Resultado',
+              value:
+                resultOptions.find((option) => option.value === reviewing.resultado)?.label ?? '',
+            },
+            { label: 'Motivo', value: reviewing.motivo.trim() },
+            {
+              label: 'Correcciones aplicadas',
+              value:
+                parseCorrectionIds(reviewing.correcciones).length === 0
+                  ? 'Ninguna'
+                  : parseCorrectionIds(reviewing.correcciones).join('; '),
+            },
+          ]}
+          onConfirm={() => mutation.mutateAsync(reviewing).catch(() => undefined)}
+          onClose={() => setReviewing(null)}
+        />
+      ) : null}
     </section>
   );
 }

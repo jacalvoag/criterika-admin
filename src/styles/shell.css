@@ -298,3 +298,7 @@
     transition: none;
   }
 }
+
+.shell__banner:not(:empty) {
+  padding: var(--space-3) var(--space-6) 0;
+}

@@ -97,9 +97,49 @@ describe('V19 expediente de privacidad (servidor simulado)', () => {
       await screen.findByLabelText('Motivo de la ampliación'),
       'Complejidad del caso.',
     );
-    await user.click(screen.getByRole('button', { name: 'Registrar ampliación' }));
+    await user.click(screen.getByRole('button', { name: 'Revisar ampliación' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Revisar la ampliación de plazo' });
+    await user.click(within(dialog).getByRole('button', { name: 'Registrar ampliación' }));
 
     expect(await screen.findByRole('button', { name: /Recargar/ })).toBeVisible();
+  });
+
+  it('muestra folio y cambios antes de registrar la resolución y no envía hasta confirmar', async () => {
+    let calls = 0;
+    mockServer.use(
+      authenticatedRefresh(),
+      detail({ estado: 'EN_REVISION' }),
+      http.post(`${base}/admin/privacy/requests/${requestId}/resolutions`, () => {
+        calls += 1;
+        return HttpResponse.json(privacyRequestFixture({ estado: 'EN_REVISION' }));
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp([`/privacidad/${requestId}`]);
+
+    await screen.findByRole('heading', { name: 'Solicitud PRIV-2026-0001' });
+    await user.click(screen.getByRole('tab', { name: 'Resolución' }));
+    await user.type(await screen.findByLabelText('Motivo de la resolución'), 'Datos verificados.');
+    await user.type(screen.getByLabelText('Fundamento'), 'Artículo aplicable al caso.');
+    await user.click(screen.getByRole('button', { name: 'Agregar rectificación' }));
+    await user.type(screen.getByLabelText('Valor de la rectificación 1'), 'Ana Pérez');
+    await user.click(screen.getByRole('button', { name: 'Revisar resolución' }));
+
+    const dialog = await screen.findByRole('dialog', { name: 'Revisar la resolución' });
+    expect(within(dialog).getByText('PRIV-2026-0001')).toBeVisible();
+    expect(within(dialog).getByText('Nombre: Ana Pérez')).toBeVisible();
+    expect(within(dialog).getByText('Datos verificados.')).toBeVisible();
+    expect(calls).toBe(0);
+
+    await user.click(within(dialog).getByRole('button', { name: 'Cancelar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByLabelText('Motivo de la resolución')).toHaveValue('Datos verificados.');
+    expect(calls).toBe(0);
+
+    await user.click(screen.getByRole('button', { name: 'Revisar resolución' }));
+    const again = await screen.findByRole('dialog', { name: 'Revisar la resolución' });
+    await user.click(within(again).getByRole('button', { name: 'Registrar resolución' }));
+    await waitFor(() => expect(calls).toBe(1));
   });
 
   it('exige acreditación para exportar y descarga sin dejar enlace persistente', async () => {

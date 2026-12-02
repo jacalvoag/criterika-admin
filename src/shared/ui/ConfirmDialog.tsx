@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { Fragment, useId, useRef, useState } from 'react';
 import pose from '@/assets/brand/jaguar-pose.png';
 import { useDialogFocus } from '@/shared/a11y/use-dialog-focus';
 import { planServerIssues } from '@/shared/forms/server-paths';
@@ -16,6 +16,7 @@ type ConfirmDialogProps = {
   requireReason?: boolean;
   reasonLabel?: string;
   tone?: 'default' | 'danger';
+  summary?: { label: string; value: string }[];
   onConfirm: (reason: string) => Promise<unknown>;
   onClose: () => void;
 };
@@ -27,6 +28,7 @@ export function ConfirmDialog({
   requireReason = false,
   reasonLabel = 'Motivo',
   tone = 'default',
+  summary,
   onConfirm,
   onClose,
 }: ConfirmDialogProps) {
@@ -89,6 +91,16 @@ export function ConfirmDialog({
       <img className="dialog__mascot" src={pose} alt="" width={104} height={104} />
       <h2 id={titleId}>{title}</h2>
       <p id={descriptionId}>{description}</p>
+      {summary && summary.length > 0 ? (
+        <dl className="dl dialog__summary">
+          {summary.map((entry) => (
+            <Fragment key={entry.label}>
+              <dt>{entry.label}</dt>
+              <dd>{entry.value}</dd>
+            </Fragment>
+          ))}
+        </dl>
+      ) : null}
       {failure ? <ErrorNotice error={failure} /> : null}
       {requireReason ? (
         <div className="field">
