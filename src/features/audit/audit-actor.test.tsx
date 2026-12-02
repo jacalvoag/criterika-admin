@@ -34,7 +34,7 @@ describe('Identidad del autor en auditoría (consultas simuladas)', () => {
     expect(within(table).getByText('Autor Dos')).toBeVisible();
     await userEvent
       .setup()
-      .click(within(table).getAllByRole('button', { name: 'Ver detalle' })[0]!);
+      .click(within(table).getAllByRole('button', { name: /^Ver detalle/ })[0]!);
     const detail = screen.getByRole('dialog', { name: 'Detalle del evento' });
     expect(within(detail).getByText('Autora Uno')).toBeVisible();
     expect(within(detail).getByText(first.administradorId!)).toBeVisible();

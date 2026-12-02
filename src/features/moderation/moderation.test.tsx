@@ -51,7 +51,7 @@ describe('V16 sanciones de un jugador (servidor simulado)', () => {
     const user = userEvent.setup();
     renderApp([`/jugadores/${playerId}/sanciones`]);
 
-    const rows = await screen.findAllByRole('button', { name: 'Ver detalle' });
+    const rows = await screen.findAllByRole('button', { name: /^Ver detalle/ });
     await user.click(rows[0]!);
 
     const drawer = await screen.findByRole('dialog', { name: 'Detalle de la sanción' });
@@ -88,7 +88,7 @@ describe('V16 sanciones de un jugador (servidor simulado)', () => {
     const user = userEvent.setup();
     renderApp([`/jugadores/${playerId}/sanciones`]);
 
-    await user.click((await screen.findAllByRole('button', { name: 'Ver detalle' }))[0]!);
+    await user.click((await screen.findAllByRole('button', { name: /^Ver detalle/ }))[0]!);
     const drawer = await screen.findByRole('dialog', { name: 'Detalle de la sanción' });
     await user.click(await within(drawer).findByRole('button', { name: 'Levantar sanción' }));
     const dialog = await screen.findByRole('dialog', { name: 'Levantar sanción' });
