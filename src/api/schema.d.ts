@@ -1936,6 +1936,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/players/{playerId}/legal-acceptance-accesses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Consultar historial de aceptaciones legales con motivo auditado
+         * @description Consulta paginada de evidencia original: versiones publicadas aceptadas, IP registrada y finalidades de ese aviso. Motivo, cursor y solicitud relacionada se envían en el cuerpo. Cada página registra ACCESO_DATOS_PERSONALES para el titular. Cursor firmado vinculado al administrador y jugador; no admite cursores de otra consulta. Solo lectura del historial. Requiere identidad reciente, Idempotency-Key y permiso ADMIN_MANAGE. Lectura, auditoría y respuesta idempotente se confirman en una transacción. No devuelve credenciales ni utiliza las versiones vigentes como sustituto de las históricas.
+         */
+        post: operations["accessPlayerLegalAcceptances"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/players/{playerId}/gem-movements": {
         parameters: {
             query?: never;
@@ -3956,6 +3976,53 @@ export interface components {
             jugador: components["schemas"]["PlayerSummary"];
             economia: components["schemas"]["Economy"];
             progreso: components["schemas"]["ProgressSummary"];
+        };
+        AcceptedLegalDocument: {
+            /** Format: uuid */
+            id: string;
+            version: string;
+            /** Format: date-time */
+            publicadoEn: string;
+            sha256: string;
+        };
+        AdminLegalAcceptance: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            usuarioId: string;
+            /**
+             * Format: date-time
+             * @description Instante UTC RFC 3339, con sufijo Z.
+             */
+            aceptadaEn: string;
+            /** @description IP obtenida de conexión confiable; null después de su depuración conforme a retención. */
+            ip: string | null;
+            /** Format: uuid */
+            terminosVersionId: string;
+            /** Format: uuid */
+            avisoVersionId: string;
+            /** @constant */
+            aceptaTerminos: true;
+            /** @constant */
+            reconoceAvisoPresentado: true;
+            consienteFinalidadesIds: string[];
+            terminos: components["schemas"]["AcceptedLegalDocument"];
+            aviso: components["schemas"]["AcceptedLegalDocument"];
+            finalidades: {
+                codigo: string;
+                descripcion: string;
+            }[];
+        };
+        AdminLegalAcceptances: {
+            items: components["schemas"]["AdminLegalAcceptance"][];
+            nextCursor: string | null;
+        };
+        LegalAcceptanceAccessInput: {
+            motivo: string;
+            solicitudPrivacidadId: string | null;
+            /** @default 20 */
+            limit: number;
+            cursor?: string;
         };
         SensitiveAccessInput: {
             /** @description Motivo necesario y concreto; no incluir secretos ni datos personales innecesarios. */
@@ -9447,6 +9514,53 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserProfile"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    accessPlayerLegalAcceptances: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description UUID nuevo por intención; reintentos usan la misma clave y cuerpo. Ver política global, incluida ventana de tokens. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                playerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "motivo": "Ejemplo de revisión",
+                 *       "solicitudPrivacidadId": "00000000-0000-4000-8000-000000001013"
+                 *     }
+                 */
+                "application/json": components["schemas"]["LegalAcceptanceAccessInput"];
+            };
+        };
+        responses: {
+            /** @description Consultar historial de aceptaciones legales con motivo auditado. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "Cache-Control": components["headers"]["NoStore"];
+                    "Idempotency-Replayed": components["headers"]["IdempotencyReplayed"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLegalAcceptances"];
                 };
             };
             400: components["responses"]["BadRequest"];
