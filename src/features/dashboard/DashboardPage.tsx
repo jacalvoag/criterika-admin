@@ -6,6 +6,7 @@ import { formatInstant } from '@/shared/api/format';
 import { useAdminResource } from '@/shared/api/queries';
 import { isApiError } from '@/shared/http/problem';
 import { DataTable } from '@/shared/ui/DataTable';
+import { Icon, iconForPath } from '@/shared/ui/icons';
 import { Notice } from '@/shared/ui/Notice';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { ResourceState } from '@/shared/ui/ResourceState';
@@ -119,6 +120,22 @@ export function DashboardPage() {
         title="Inicio"
         description={session.identity ? `Sesión de ${session.identity.nombre}` : undefined}
       />
+      <DashboardData />
+      {links.length > 0 ? (
+        <section aria-labelledby="accesos-titulo">
+          <h2 id="accesos-titulo">Accesos</h2>
+          <ul className="shortcuts">
+            {links.map((view) => (
+              <li key={view.id}>
+                <Link className="shortcut" to={view.path}>
+                  <Icon name={iconForPath(view.path)} size={22} />
+                  <span>{view.nav?.label ?? view.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <section aria-labelledby="identidad-titulo" className="panel">
         <h2 id="identidad-titulo">Tu cuenta</h2>
         <dl className="dl">
@@ -136,19 +153,6 @@ export function DashboardPage() {
           cuenta se te informará al abrirla.
         </p>
       </section>
-      <DashboardData />
-      {links.length > 0 ? (
-        <section aria-labelledby="accesos-titulo">
-          <h2 id="accesos-titulo">Accesos</h2>
-          <ul>
-            {links.map((view) => (
-              <li key={view.id}>
-                <Link to={view.path}>{view.nav?.label ?? view.title}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
     </div>
   );
 }

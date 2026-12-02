@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import pose from '@/assets/brand/jaguar-pose.png';
 import { describeError } from '@/shared/http/describe-error';
 import { ErrorNotice } from './ErrorNotice';
 
@@ -68,7 +69,7 @@ export function ConfirmDialog({
   return (
     <dialog
       ref={dialogRef}
-      className="dialog"
+      className="dialog dialog--confirm"
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       onCancel={(event) => {
@@ -76,6 +77,7 @@ export function ConfirmDialog({
         if (!pending) onClose();
       }}
     >
+      <img className="dialog__mascot" src={pose} alt="" width={104} height={104} />
       <h2 id={titleId}>{title}</h2>
       <p id={descriptionId}>{description}</p>
       {failure ? <ErrorNotice error={describeError(failure)} /> : null}
@@ -115,7 +117,9 @@ export function ConfirmDialog({
         </button>
         <button
           type="button"
-          className={tone === 'danger' ? 'button button--danger' : 'button'}
+          className={
+            tone === 'danger' ? 'button button--pill button--danger' : 'button button--pill'
+          }
           onClick={() => void submit()}
           disabled={pending}
         >

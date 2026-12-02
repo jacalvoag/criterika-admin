@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
@@ -309,6 +309,8 @@ describe('guards y cierre de sesión (servidor simulado)', () => {
     await screen.findByText(/Sesión de /);
 
     await user.click(screen.getByRole('button', { name: 'Cerrar sesión' }));
+    const dialog = await screen.findByRole('dialog', { name: '¿Cerrar sesión?' });
+    await user.click(within(dialog).getByRole('button', { name: 'Cerrar sesión' }));
 
     expect(await screen.findByText('Sesión cerrada')).toBeVisible();
     expect(router.state.location.pathname).toBe('/ingresar');

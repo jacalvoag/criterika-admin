@@ -136,92 +136,97 @@ function LevelsContent({ unit, levels }: { unit: AdminUnit; levels: AdminLevels 
           <ErrorNotice error={reorder.description} />
         )
       ) : null}
-      {reordering ? (
-        <div className="toolbar">
-          <button
-            type="button"
-            className="button"
-            disabled={reorder.isPending}
-            onClick={() => reorder.mutate(order.map((level) => level.id))}
-          >
-            {reorder.isPending ? 'Guardando…' : 'Guardar orden'}
-          </button>
-          <button
-            type="button"
-            className="button button--secondary"
-            onClick={() => {
-              reorder.reset();
-              setReordering(false);
-            }}
-          >
-            Cancelar
-          </button>
+      <div className={locked ? 'stack' : 'split'}>
+        <div className="stack">
+          {reordering ? (
+            <div className="toolbar">
+              <button
+                type="button"
+                className="button"
+                disabled={reorder.isPending}
+                onClick={() => reorder.mutate(order.map((level) => level.id))}
+              >
+                {reorder.isPending ? 'Guardando…' : 'Guardar orden'}
+              </button>
+              <button
+                type="button"
+                className="button button--secondary"
+                onClick={() => {
+                  reorder.reset();
+                  setReordering(false);
+                }}
+              >
+                Cancelar
+              </button>
+            </div>
+          ) : null}
+          {rows.length === 0 ? (
+            <EmptyState title="Esta unidad aún no tiene niveles">
+              <p>Agrega el primer nivel con el formulario «Nuevo nivel».</p>
+            </EmptyState>
+          ) : (
+            <DataTable
+              caption="Niveles"
+              rows={rows}
+              rowKey={(level) => level.id}
+              columns={[
+                { id: 'orden', header: 'Orden', cell: (level) => level.orden },
+                {
+                  id: 'nombre',
+                  header: 'Nombre',
+                  cell: (level) => <Link to={`/niveles/${level.id}`}>{level.nombre}</Link>,
+                },
+                { id: 'tipo', header: 'Tipo', cell: (level) => levelTypeLabel(level.tipo) },
+                {
+                  id: 'estado',
+                  header: 'Estado',
+                  cell: (level) => <LevelStatusBadge estado={level.estado} />,
+                },
+                {
+                  id: 'cambios',
+                  header: 'Borrador',
+                  cell: (level) =>
+                    level.tieneCambiosSinPublicar ? 'Cambios sin publicar' : 'Al día',
+                },
+                ...(reordering
+                  ? [
+                      {
+                        id: 'mover',
+                        header: 'Mover',
+                        cell: (level: AdminLevel) => {
+                          const index = order.findIndex((candidate) => candidate.id === level.id);
+                          return (
+                            <span className="toolbar">
+                              <button
+                                type="button"
+                                className="button button--secondary"
+                                disabled={index === 0}
+                                aria-label={`Subir ${level.nombre}`}
+                                onClick={() => move(index, -1)}
+                              >
+                                Subir
+                              </button>
+                              <button
+                                type="button"
+                                className="button button--secondary"
+                                disabled={index === order.length - 1}
+                                aria-label={`Bajar ${level.nombre}`}
+                                onClick={() => move(index, 1)}
+                              >
+                                Bajar
+                              </button>
+                            </span>
+                          );
+                        },
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+          )}
         </div>
-      ) : null}
-      {rows.length === 0 ? (
-        <EmptyState title="Esta unidad aún no tiene niveles">
-          <p>Agrega el primer nivel con el formulario inferior.</p>
-        </EmptyState>
-      ) : (
-        <DataTable
-          caption="Niveles"
-          rows={rows}
-          rowKey={(level) => level.id}
-          columns={[
-            { id: 'orden', header: 'Orden', cell: (level) => level.orden },
-            {
-              id: 'nombre',
-              header: 'Nombre',
-              cell: (level) => <Link to={`/niveles/${level.id}`}>{level.nombre}</Link>,
-            },
-            { id: 'tipo', header: 'Tipo', cell: (level) => levelTypeLabel(level.tipo) },
-            {
-              id: 'estado',
-              header: 'Estado',
-              cell: (level) => <LevelStatusBadge estado={level.estado} />,
-            },
-            {
-              id: 'cambios',
-              header: 'Borrador',
-              cell: (level) => (level.tieneCambiosSinPublicar ? 'Cambios sin publicar' : 'Al día'),
-            },
-            ...(reordering
-              ? [
-                  {
-                    id: 'mover',
-                    header: 'Mover',
-                    cell: (level: AdminLevel) => {
-                      const index = order.findIndex((candidate) => candidate.id === level.id);
-                      return (
-                        <span className="toolbar">
-                          <button
-                            type="button"
-                            className="button button--secondary"
-                            disabled={index === 0}
-                            aria-label={`Subir ${level.nombre}`}
-                            onClick={() => move(index, -1)}
-                          >
-                            Subir
-                          </button>
-                          <button
-                            type="button"
-                            className="button button--secondary"
-                            disabled={index === order.length - 1}
-                            aria-label={`Bajar ${level.nombre}`}
-                            onClick={() => move(index, 1)}
-                          >
-                            Bajar
-                          </button>
-                        </span>
-                      );
-                    },
-                  },
-                ]
-              : []),
-          ]}
-        />
-      )}
-      {locked ? null : <CreateLevelForm unitId={unit.id} unitVersion={levels.version} />}
+        {locked ? null : <CreateLevelForm unitId={unit.id} unitVersion={levels.version} />}
+      </div>
     </div>
   );
 }
