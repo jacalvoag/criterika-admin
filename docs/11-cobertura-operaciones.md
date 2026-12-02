@@ -1,6 +1,6 @@
 # Cobertura de operaciones
 
-Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-aceptacion.md). Todas las pruebas usan servidor simulado (MSW); ninguna operación está INTEGRADA con un backend real (ver D05).
+Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-aceptacion.md). Las pruebas de interfaz usan servidor o funciones de API simulados; ninguna operación está INTEGRADA con un backend real (ver D05).
 
 | Operación | Consumidor | Estado | Prueba |
 | --- | --- | --- | --- |
@@ -59,6 +59,7 @@ Consumidor y evidencia por operación. Estado según [04-aceptacion.md](04-acept
 | `GET /admin/players` | V14 | IMPLEMENTADA | `features/players/players.test.tsx` |
 | `GET /admin/players/{playerId}` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
 | `POST /admin/players/{playerId}/personal-data-accesses` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
+| `POST /admin/players/{playerId}/legal-acceptance-accesses` | V15, `features/players/LegalAcceptances.tsx` | IMPLEMENTADA | `features/players/legal-acceptances.test.tsx` (API simulada) |
 | `GET /admin/players/{playerId}/gem-movements` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
 | `POST /admin/players/{playerId}/gem-adjustments` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |
 | `POST /admin/players/{playerId}/xp-adjustments` | V15 | IMPLEMENTADA | `features/players/players.test.tsx` |

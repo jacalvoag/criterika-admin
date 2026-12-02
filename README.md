@@ -35,7 +35,7 @@ React para web, TypeScript, Vite y React Router. Interfaz en español, adaptable
 ## Empezar
 
 1. Leer [AGENTS.md](AGENTS.md) y [CLAUDE.md](CLAUDE.md).
-2. Revisar las [23 vistas](docs/01-vistas.md), la [matriz de las 83 operaciones](docs/02-matriz-api.md) y el [orden de entregas](docs/03-entregas.md).
+2. Revisar las [23 vistas](docs/01-vistas.md), la [matriz de las 84 operaciones](docs/02-matriz-api.md) y el [orden de entregas](docs/03-entregas.md).
 3. Comprobar las [dependencias de integración](docs/05-dependencias.md) antes de configurar el acceso desde navegador.
 4. Crear una rama de funcionalidad desde `develop` y comenzar con P00: base del proyecto.
 5. Registrar el avance conforme a los [criterios de aceptación](docs/04-aceptacion.md).
@@ -53,6 +53,6 @@ La URL pública sirve como referencia de integración, no como autorización par
 
 ## Alcance
 
-23 vistas funcionales, 83 operaciones administrativas mapeadas y componentes compartidos para medios, sesión y reautenticación. Una vista puede atender rutas de creación y edición o un detalle mediante pestaña o panel lateral. No se cuenta cada diálogo como una vista independiente.
+23 vistas funcionales, 84 operaciones administrativas mapeadas y componentes compartidos para medios, sesión y reautenticación. Una vista puede atender rutas de creación y edición o un detalle mediante pestaña o panel lateral. No se cuenta cada diálogo como una vista independiente.
 
 El registro público de administradores y la promoción de jugadores a administrador no forman parte del alcance.

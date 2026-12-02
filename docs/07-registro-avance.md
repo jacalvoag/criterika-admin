@@ -20,7 +20,7 @@ Estados según [04-aceptacion.md](04-aceptacion.md). Ningún estado implica el s
 | V12 | Carta de unidad | P07 | IMPLEMENTADA | feat/admin-cartas | features/cards/cards.test.tsx | D01, D05, D07 |
 | V13 | Evoluciones de carta | P07 | IMPLEMENTADA | feat/admin-cartas | features/cards/cards.test.tsx | D01, D05, D07 |
 | V14 | Listado de jugadores | P08 | IMPLEMENTADA | feat/admin-jugadores | features/players/players.test.tsx | D01, D05 |
-| V15 | Expediente del jugador | P08 | IMPLEMENTADA | feat/admin-jugadores | features/players/players.test.tsx | D01, D05 |
+| V15 | Expediente del jugador, incluida pestaña Aceptaciones legales | P08 | IMPLEMENTADA | feat/player-legal-acceptances | features/players/legal-acceptances.test.tsx (API simulada); players.test.tsx previo | D01, D05; desplegar backend del historial antes que panel |
 | V16 | Sanciones de un jugador | P09 | IMPLEMENTADA | feat/admin-moderacion | features/moderation/moderation.test.tsx | D01, D05 |
 | V17 | Casos de revisión | P09 | IMPLEMENTADA | feat/admin-moderacion | features/moderation/moderation.test.tsx | D01, D05 |
 | V18 | Bandeja de privacidad | P10 | IMPLEMENTADA | feat/admin-privacidad | features/privacy/privacy.test.tsx | D01, D05 |
